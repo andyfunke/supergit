@@ -1,0 +1,7 @@
+{
+  "name": "supergit",
+  "version": "1.0.0",
+  "description": "Trace design obligations to code and evidence, preserve hashkeys across epochs and reopen affected checks.",
+  "author": {"name": "andyfunke"},
+  "repository": "https://github.com/andyfunke/supergit"
+}

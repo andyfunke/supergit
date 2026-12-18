@@ -1,0 +1,5 @@
+{
+  "compute": "Compute the shared answer once.",
+  "resume": "Resume each caller exactly once at its saved stage.",
+  "join": "Compare expected and observed resumptions including multiplicity."
+}

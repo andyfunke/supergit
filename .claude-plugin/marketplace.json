@@ -1,0 +1,13 @@
+{
+  "name": "supergit",
+  "owner": {
+    "name": "andyfunke"
+  },
+  "plugins": [
+    {
+      "name": "supergit",
+      "source": "./",
+      "description": "Trace design obligations to code and evidence, preserve hashkeys across epochs and reopen affected checks."
+    }
+  ]
+}

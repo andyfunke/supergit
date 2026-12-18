@@ -1,0 +1,5 @@
+[
+  {"id":"compute","rule":"Compute the shared answer once.","symbol":"dispatch","requires":[]},
+  {"id":"resume","rule":"Resume each caller exactly once at its saved stage.","symbol":"dispatch","requires":["compute"]},
+  {"id":"join","rule":"Compare expected and observed resumptions including multiplicity.","symbol":"fulfilled","requires":["resume"]}
+]

@@ -1,0 +1,54 @@
+"""Build or trace one Supergit epoch. Store the JSON output alongside its inputs."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import build, verify
+from .hashing import parse, revision
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    scan = commands.add_parser("scan")
+    for name in ("design", "spec", "source"):
+        scan.add_argument(name, type=Path)
+    lineage = scan.add_mutually_exclusive_group(required=True)
+    lineage.add_argument("--genesis", action="store_true")
+    lineage.add_argument("--parent", nargs=2, metavar=("FILE", "DIGEST"))
+    for action in ("failed", "cleared", "checked"):
+        scan.add_argument("--" + action, action="append", default=[])
+    trace = commands.add_parser("trace")
+    trace.add_argument("file", type=Path)
+    trace.add_argument("digest")
+    trace.add_argument("pin")
+    trace.add_argument("direction", choices=("up", "down"))
+    args = parser.parse_args()
+    try:
+        if args.command == "trace":
+            epoch = verify(parse(args.file.read_bytes()), args.digest)
+            pending, result = [args.pin], {}
+            while pending:
+                pin = pending.pop()
+                if pin not in result:
+                    result[pin] = epoch["nodes"][pin]
+                    pending.extend(epoch[args.direction][pin])
+            print(json.dumps(result, indent=2))
+            return 0
+        parent = None
+        if args.parent:
+            path, digest = args.parent
+            parent = verify(parse(Path(path).read_bytes()), digest)
+        epoch = build(args.design.read_bytes(), args.spec.read_bytes(),
+                      args.source.read_bytes(), str(args.source), parent,
+                      args.failed, args.cleared, args.checked)
+        print(json.dumps(epoch, indent=2, sort_keys=True))
+        print(revision(epoch), file=sys.stderr)
+        return int(bool(epoch["issues"]))
+    except (ValueError, KeyError, TypeError, AttributeError, SyntaxError, OSError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
