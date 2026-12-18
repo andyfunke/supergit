@@ -50,18 +50,18 @@ These two rows may coincide frequently. A single wrapped line shows why merging 
 ### 3. Expansion: three tiers
 
 #### E-T1 — Five invariants (mandatory, sequential)
-- Demarcation: define the problem boundary, applicability universe, target, resources and permissible exclusions.
 - Decomposition: identify obligations, units, interfaces and dependencies at the granularity required for evaluation.
 - Enumeration: account for relevant alternatives, work items, predicates and unresolved obligations inside the boundary; justify exclusions.
 - Recursion: reopen affected obligations when findings, assumptions, evidence or dependencies change; inherit unaffected accepted work.
+- Demarcation: use the recursive findings to distinguish what falls inside the charter from exclusions and unresolved boundaries.
 - Convergence: evaluate explicitly declared acceptance predicates, stop conditions and residuals. Activity and agreement are not convergence.
 
 The invariants run in this order on one artifact, and each consumes what the previous produced:
-1. Demarcation bounds the artifact.
-2. Decomposition divides the demarcated artifact.
-3. Enumeration accounts for what that decomposition contains.
-4. Recursion reapplies the sequence to the parts that changed or remain open.
-5. Convergence evaluates the result.
+1. Decomposition divides the artifact into obligations and dependencies.
+2. Enumeration accounts for what that decomposition contains.
+3. Recursion reapplies the sequence to the parts that changed or remain open.
+4. Demarcation draws the boundary of the resulting claims under the charter.
+5. Convergence evaluates the result within that boundary.
 
 The output is one progressively processed artifact, not five answers. Invariants MUST NOT be posed, answered or reported as independent questions. Recursion re-enters the sequence for the affected parts only; it does not restart it for the whole.
 
@@ -97,7 +97,7 @@ The ten software categories are Identity, Topology, Contracts, State, Authority,
 Escalate selectively when a lower order cannot address a relevant source of complexity and the next order is authorized and justified. An exhausted lower order does not automatically justify higher-order search. After acceptance, reopen affected lower-order opportunities. Intermediate candidates may increase cost inside a bounded exploration branch; accepted reductive commits MUST strictly improve the declared cost ordering and satisfy all required preservation predicates. Preserve the previous effective snapshot until acceptance. Where several costs conflict, use a predeclared ordering or owner decision; do not silently exchange one for another.
 
 #### R-T2 — Five invariants (mandatory)
-Demarcation freezes preservation obligations and cost; decomposition identifies removable units and dependencies; enumeration accounts for admissible transformations and their interactions; recursion reexamines changed dependencies and new opportunities; convergence establishes no further justified reduction in the declared search window. They run in that order on the same candidate, each consuming the previous one's output, as in E-T1. These govern R-T1 throughout, not as a subsequent pass.
+Decomposition identifies removable units and dependencies. Enumeration accounts for admissible transformations and their interactions. Recursion reexamines changed dependencies and new opportunities. Demarcation distinguishes admissible changes from protected content under the frozen preservation and cost criteria. Convergence establishes that no further justified reduction remains in the declared search window. They run in that order on the same candidate, each consuming the previous one’s output, as in E-T1. These govern R-T1 throughout, not as a subsequent pass.
 
 #### R-T3 — Mandatory admission and exhaustion
 

@@ -96,11 +96,11 @@ Read §4.1 before work. Apply all three tiers. Derive optional profiles under §
 ### Expansion (§3)
 
 - **E-T1: five invariants, mandatory and sequential.** They run in order on one artifact, and each consumes what the previous produced:
-  1. Demarcation bounds the artifact.
-  2. Decomposition divides the bounded artifact.
-  3. Enumeration accounts for what that decomposition contains.
-  4. Recursion reapplies the sequence to the parts that changed or remain open, not to the whole.
-  5. Convergence evaluates the result.
+  1. Decomposition divides the artifact into obligations and dependencies.
+  2. Enumeration accounts for what that decomposition contains.
+  3. Recursion reapplies the sequence to the parts that changed or remain open.
+  4. Demarcation draws the boundary of the resulting claims under the charter.
+  5. Convergence evaluates the result within that boundary.
 
   The product is one progressively processed artifact, not five answers. Never pose, answer or report an invariant as a standalone question. The sequence runs at every activated layer.
 - **E-T2.** Assess all six layers and select relevant operations. L0 Research, L1 Logical inference, L2 Interpolation, L3 Evaluation, L4 Adjudication and L5 Synthesis.
@@ -117,10 +117,10 @@ Read §4.1 before work. Apply all three tiers. Derive optional profiles under §
   - Escalate from R1 to R2 to R3 only when the lower order can't reach a relevant source of complexity *and* the higher order is authorized.
   - After a commit, reopen the lower orders.
 - **R-T2: five invariants.** These run in the same sequence on the same candidate as E-T1. They govern R-T1 throughout, not as a later pass.
-  - Demarcation freezes preservation and cost.
   - Decomposition identifies the removable units.
   - Enumeration accounts for transformations and how they interact.
   - Recursion re-examines the changed dependencies.
+  - Demarcation distinguishes admissible changes from protected content under the frozen preservation and cost criteria.
   - Convergence establishes that no further justified reduction exists within the search window.
 - **R-T3.** Require the same judgments plus preservation, joint removal checks and strict cost improvement.
 
