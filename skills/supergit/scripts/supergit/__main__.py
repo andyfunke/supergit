@@ -1,4 +1,4 @@
-"""Build or trace one Supergit epoch. Store the JSON output alongside its inputs."""
+"""Build, verify and replay Supergit epochs."""
 import argparse
 import json
 import sys
@@ -26,6 +26,17 @@ def main():
             cmd.add_argument("-m", "--subject", required=True)
         if operation == "verify-pair":
             cmd.add_argument("commit")
+    for name in ("recover", "replay", "freeze-suite"):
+        cmd = commands.add_parser(name, help={"recover": "Verify archived evidence without executing tests",
+            "replay": "Execute trusted commit tests in a temporary tree",
+            "freeze-suite": "Pin the parent Python unittest suite"}[name])
+        cmd.add_argument("commit")
+        if name != "freeze-suite":
+            cmd.add_argument("--approval", help="Independent expected evidence digest")
+    exercise = commands.add_parser("exercise", help="Run the frozen tests on a trusted candidate")
+    exercise.add_argument("contract", type=Path)
+    exercise.add_argument("pin")
+    exercise.add_argument("candidate")
     scan = commands.add_parser("scan")
     for name in ("design", "spec", "source"):
         scan.add_argument(name, type=Path)
@@ -41,6 +52,10 @@ def main():
     trace.add_argument("direction", choices=("up", "down"))
     args = parser.parse_args()
     try:
+        if args.command in ("recover", "replay", "freeze-suite", "exercise"):
+            from .replay import command
+            print(json.dumps(command(args), indent=2, sort_keys=True))
+            return 0
         if args.command in ("plan", "complete", "verify-pair"):
             from .patch import run
             outcome = run(args)
@@ -66,7 +81,7 @@ def main():
         print(json.dumps(epoch, indent=2, sort_keys=True))
         print(revision(epoch), file=sys.stderr)
         return int(bool(epoch["issues"]))
-    except (ValueError, KeyError, TypeError, AttributeError, SyntaxError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, SyntaxError, OSError) as exc:
         parser.error(str(exc))
 
 

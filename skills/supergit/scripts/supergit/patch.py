@@ -32,7 +32,10 @@ def git(*args, **kwargs):
 
 def validate(contract, pin):
     require(revision(contract) == pin, "Contract changed")
-    require(set(contract) == {"epoch", "parent", "design", "suite", "checks", "objective", "budget", "files"},
+    if "runner" in contract:
+        require(contract["runner"] == "python-unittest-v1" and
+                not any(p.startswith("tests/") for p in contract["files"]), "Invalid runner or test edit")
+    require(set(contract) - {"runner"} == {"epoch", "parent", "design", "suite", "checks", "objective", "budget", "files"},
             "Invalid patch contract")
     require(re.fullmatch(r"[a-z0-9][a-z0-9._-]*", contract["epoch"]), "Invalid epoch")
     require(re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", contract["parent"]), "Use full Git parent")
@@ -143,7 +146,7 @@ def verify_receipt(receipt, pin, key, hashes, checks, suite):
             "Missing passing evidence")
 
 
-def verify_pair(head, expected):
+def read_ledger(head):
     """Recover the receipt and reconstruct its object from Git, without a checkout."""
     require(re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", head), "Use a full commit ID")
     message = git("show", "-s", "--format=%B", head).decode()
@@ -153,6 +156,11 @@ def verify_pair(head, expected):
             name, value = line[9:].split(": ", 1)
             require(name not in fields, "Duplicate ledger entry")
             fields[name] = value
+    return fields
+
+
+def verify_pair(head, expected):
+    fields = read_ledger(head)
     require(fields == expected, "Ledger does not match the trusted contract and approval")
     parent = git("show", "-s", "--format=%P", head).decode().strip()
     require(parent == fields["Parent"], "Wrong parent")
@@ -213,17 +221,21 @@ def commit(contract, original, output, subject, ledger):
         require(git("hash-object", "--", path).strip() == oid, "Git filter would change bytes")
     trailers = "\n".join("Supergit-" + name + ": " + value for name, value in ledger.items())
     require(git("rev-parse", "HEAD").decode().strip() == parent, "Parent changed")
-    git("commit", "--only", "-m", subject, "-m", trailers, "--", *paths)
+    git("commit", "--only", "--cleanup=verbatim", "-F", "-", "--", *paths,
+        input=(subject + "\n\n" + trailers + "\n").encode())
     head = git("rev-parse", "HEAD").decode().strip()
     try:
-        verify_pair(head, ledger)
+        if "Replay" in ledger:
+            from .replay import recover
+            recover(head, ledger["Approval"])
+        else:
+            verify_pair(head, ledger)
     except (ValueError, KeyError, TypeError, IndexError) as exc:
         raise ValueError(f"Commit {head} needs inspection. Do not retry or promote. {exc}") from exc
     return {"commit": head, "ledger": ledger}
 
 
 def run(args):
-
     contract = parse(args.contract.read_bytes())
     original, candidates, complete = plan(contract, args.pin)
     if args.command == "plan":
@@ -232,6 +244,13 @@ def run(args):
     key, loss = choose(contract, args.pin, candidates, complete, evidence, args.approval)
     ledger = make_ledger(contract, args.pin, args.approval, key, loss, evidence["passage"])
     if args.command == "verify-pair":
+        if "runner" in contract:
+            from .replay import recover
+            return recover(args.commit, args.approval)
         return verify_pair(args.commit, ledger)
     output = render(original, contract["files"], candidates[key]["replacements"])
+    if "runner" in contract:
+        require(git("rev-parse", "HEAD").decode().strip() == contract["parent"], "Parent changed")
+        from .replay import archive, execute
+        ledger = archive(ledger, contract, evidence, execute(contract, contract["parent"], output))
     return commit(contract, original, output, args.subject, ledger)

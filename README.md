@@ -2,6 +2,19 @@
 
 Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit owns the [hashkey doctrine](skills/supergit/references/doctrine.md) shared by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
 
+## Git-only recovery and replay
+
+For a replayable patch, the commit message carries the canonical approval contract, evidence, passing receipt and deterministic run report. The parent freezes the test suite. The commit tree supplies the exact tested bytes. An ordinary full clone retains everything needed to replay this Python test profile. No Git notes, server, lockfile outside Git or original working directory are required.
+
+```sh
+python3 -B skills/supergit/scripts/index.py recover COMMIT
+python3 -B skills/supergit/scripts/index.py replay COMMIT
+```
+
+Use the full commit hash from the repository root. **Only replay code you trust.** Recovery checks the archive without executing tests. Replay also runs the historical tests, so review the commit or use a disposable sandbox. A temporary tree is not a security boundary. Both commands accept `--approval SHA256` to check a separately trusted evidence digest. Without that pin the result establishes internal consistency. It cannot establish who authorized the patch.
+
+A successful replay prints `PASS`, the recovered contract and receipt, the Git tree ID, the ordered test inventory and the fresh result. Any failed, skipped or missing test, changed archive, extra path, divergent object or mismatched run blocks success. Earlier commits that only recorded hashes cannot supply the missing originals. See [how to freeze a replayable epoch](skills/supergit/references/doctrine.md#git-only-replay).
+
 ## What closes a patch epoch?
 
 A passing test receipt and the exact object literal it tested must agree in both directions. Freeze the design, Git parent, write zones, tests, allowed variations and objective before generation. A candidate cannot compensate for a failed check with a better score.
@@ -99,7 +112,7 @@ For a runnable example see [the delivery walkthrough](skills/supergit/references
 In a virtual environment install the tagged package for CI or the legacy consumer scripts.
 
 ```sh
-python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.2.0'
+python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.3.0'
 supergit-hash key demo obligation export/expired
 supergit --help
 ```
