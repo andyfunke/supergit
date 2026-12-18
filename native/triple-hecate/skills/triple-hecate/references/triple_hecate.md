@@ -1,6 +1,6 @@
 # Triple Hecate
 ## Bidirectional cascading enumeration and reduction
-Version 0.4.1 — mandatory admission and exhaustion
+Version 0.5.0 — mandatory admission and exhaustion
 
 ### 0. Invocation and hashkey activation
 
@@ -184,6 +184,10 @@ Each line below a reference is the exact canonical JSON payload, without a trail
 
 The first pass extracted the rule. The second lowered it to a test. A later proposal to merge all expiry tests into one non-owner case loses the only check for an owner exemption. Follow the test back to the rule and the original receipt before accepting that merge. Retain the rejected proposal and the uncovered case so the next pass knows what a cheaper replacement must demonstrate.
 
+For software patches, apply the Supergit approval contract before generating candidates. Freeze the parent, writable spans, original obligations, behavioral tests, allowed permutations and substitutions, ranking rule and budget. Keep protected regions read-only. A completed epoch requires the approved passing receipt and the exact tested object literal. Commit only approved paths once on the current branch and verify both directions. Keep failed or incomplete work open. Do not push without separate authorization.
+
+For an expansion or reduction, the acceptance unit is the literal successor and its approved receipt. Retain its relations to all surviving and removed obligations. Permute independent units and interpolate within declared domains. Evaluate hard preservation and composition constraints before scoring. A favorable score cannot excuse a lost exception. A bounded search reports the portion explored. For prose-only work preserve the pair in the ledger without making a Git commit.
+
 ### 7. Accounting and acceptance gates
 Applicability: ACTIVATE, INHERIT, EXCLUDE, BLOCKED, DEFER. Execution status: NOT_RUN, RUNNING, COMPLETE, FAILED, INTERRUPTED. Contribution disposition: INCORPORATED, SUBSUMED, COMPOSED, SUPERSEDED, NULLIFIED, REJECTED, NOT_APPLICABLE, DEFERRED, BLOCKED. Do not substitute one status axis for another. Gate judgments use only the five states in §4.1.
 
@@ -214,6 +218,9 @@ while budget_allows():
         reevaluate_currentness_and_composition(candidate)
         index_candidate_and_receipt_links(ledger, candidate)
         if six_current_passes(candidate) and lookup_gate_passes(ledger, candidate) and all_commit_gates_pass(candidate, mode, charter):
+            if is_software_patch(candidate):
+                require_approved_passing_receipt_for_exact_literal(candidate)
+                commit_only_authorized_paths_and_verify_reverse_lookup(candidate)
             parent = freeze_effective_snapshot(candidate)
         else:
             retain_candidate_and_disposition(candidate)

@@ -4,7 +4,7 @@ license: CC-BY-4.0
 description: Use for Triple Hecate, Hecate or ECTA, expansion, reduction and corpus profiles. Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.
 ---
 
-# Triple Hecate (v0.4.1)
+# Triple Hecate (v0.5.0)
 
 **Default to EXPAND. Run all three tiers in each selected mode.** Activate hashkeys first. CONTRACT (REDUCE) still requires explicit authorization. Run the five invariants in sequence. Expansion assesses all six inference layers and selects relevant operations. Reduction applies the authorized transformations under its preservation contract. Tier 3 always governs admission and exhaustion, including on prose. Record all three outcomes even when work is blocked.
 
@@ -12,7 +12,7 @@ Optional corpus profiles supply domain evidence inside the tiers. Pin the select
 
 ## First action on every invocation (§0)
 
-Before each pass, read [Supergit 1.1.1](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional. Record activation, the parent snapshot, evidence locations and gaps. Apply this in both modes and on every restart.
+Before each pass, read [Supergit 1.2.0](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional. Record activation, the parent snapshot, evidence locations and gaps. Apply this in both modes and on every restart.
 
 > And we fairies, that do run
 > By the triple Hecate's team …
@@ -139,6 +139,8 @@ Apply G1 Necessity, G2 Sufficiency, G3 Discrimination, G4 Composition, G5 Recons
 7. Adjudicate. Build a candidate snapshot with a correspondence map, and check every commit gate before it becomes effective.
 8. Follow reverse dependencies and negative watches to a fixed point. Reopen stale judgments, including rejected and deferred ones. Recheck composition.
 9. Declare the stop. Freeze the handoff with manifests, residuals and the next smallest sufficient commission.
+
+For software patches, apply the Supergit approval contract before generating candidates. Freeze the parent, writable spans, original obligations, behavioral tests, allowed permutations and substitutions, ranking rule and budget. Keep protected regions read-only. A completed epoch requires the approved passing receipt and the exact tested object literal. Commit only approved paths once on the current branch and verify both directions. Keep failed or incomplete work open. Do not push without separate authorization.
 
 ## 4. Check the commit gates (§7)
 

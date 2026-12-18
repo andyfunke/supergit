@@ -3,11 +3,13 @@ name: trismegistus
 description: Use for Trismegistus, Testgen, test-first lowering and bidirectional repair of software requirements, tests, pseudocode, implementation and joins.
 ---
 
-# Trismegistus 0.6.1
+# Trismegistus 0.7.0
 
 Read `references/trismegistus.md`. Begin from a software obligation. A prior implementation is optional.
 
-1. Before each pass, read [Supergit 1.1.1](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional.
+For software patches, apply the Supergit approval contract before generating candidates. Freeze the parent, writable spans, original obligations, behavioral tests, allowed permutations and substitutions, ranking rule and budget. Keep protected regions read-only. A completed epoch requires the approved passing receipt and the exact tested object literal. Commit only approved paths once on the current branch and verify both directions. Keep failed or incomplete work open. Do not push without separate authorization.
+
+1. Before each pass, read [Supergit 1.2.0](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional.
 2. Establish the requested endpoint, root promise, target, permissions, examples, adverse cases and finite shared allowance. Respect design-only and review-only requests.
 3. Run Testgen (§3.1). Derive discriminating executable expectations, permutations, exclusions, counterexamples and lawful variants from intended behavior. Return ambiguities upward. Freeze the test inventory and independent oracle before candidate pseudocode or code. Preserve retrospective status for existing implementations.
 4. Lower to the requested endpoint. Retain the parent join. Observe actual consumption and trace results backward. For test-only requests stop with tests and coverage. Triple Hecate handles general specification transformation when paired.

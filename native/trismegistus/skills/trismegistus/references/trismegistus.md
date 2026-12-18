@@ -25,7 +25,7 @@ Both workers can fulfill their assignments while the program violates its promis
 
 ## 1. Start from a software obligation
 
-Version 0.6.1 · Test-first bidirectional recursion
+Version 0.7.0 · Test-first bidirectional recursion
 
 Activate §2 before interpreting the input. Name the root promise, target language or repository, requested endpoint, allowed effects, acceptance examples, adverse cases, change authority and finite budget. Follow the user's requested endpoint. For implementation work, produce code and tests. Stop at interfaces, test design or pseudocode if requested. Existing code is a starting revision.
 
@@ -38,6 +38,12 @@ Use the installed **Supergit v1** skill or read its [canonical doctrine](https:/
 Freeze a separate inventory of original design obligations. Require each enumerated spec item to recover its exact design clause and each original clause to reach its enumeration. Keep derived instructions separate. Split or merge only with an authorized crosswalk. An equal count can hide a substitution. Before construction record intended symbol names. After construction resolve them against the captured AST. Trace each observation back through the pinned symbol and enumeration to the original. A shared symbol can serve several promises.
 
 On a mismatch, retain the failing epoch. Follow the reverse links to the smallest responsible premise, repair within authority and lower again. Recheck the union of previous and current readers transitively. Carry unresolved work forward until checked. A clean index alone cannot pass any gate. Supply the Supergit reference alongside this document for standalone use.
+
+### Contract fulfillment in both directions
+
+For software patches, apply the Supergit approval contract before generating candidates. Freeze the parent, writable spans, original obligations, behavioral tests, allowed permutations and substitutions, ranking rule and budget. Keep protected regions read-only. A completed epoch requires the approved passing receipt and the exact tested object literal. Commit only approved paths once on the current branch and verify both directions. Keep failed or incomplete work open. Do not push without separate authorization.
+
+Downward, Testgen freezes the independent oracle and requirements before construction. Generate variations only within the authorized zone. Test the assembled literal including affected readers outside the zone. Reject hard failures before optimizing. Upward, G5 must recover the original obligations, the actual bytes tested and the approved observations. From the committed tree, recompute the candidate and recover the same receipt. From the receipt, resolve the exact tree content. A previous pass on a different literal cannot close G6. A failed round trip reopens the responsible premise. Testgen-only work ends with its own bounded evidence and leaves Git untouched.
 
 ## 3. Lower and return evidence
 
@@ -118,12 +124,14 @@ while pending work and shared allowance remain:
         continue independent work
     freeze admissible tests and expectations for this revision
     if tests are the requested endpoint: evaluate that suite and skip product construction
+    freeze writable spans and allowed variations under the approved contract
     lower only to the requested endpoint and compare actual effects
     send observations or counterexamples to the responsible owner
     check ready joins and resume each waiting consumer
     after a permitted change, reopen affected decisions and lower again
     stop on a confirmed cycle or lack of progress
 verify G1 through G6 for each requested claim and current join, including exhaustion
+for each fulfilled software patch, commit approved paths and verify receipt against Git bytes
 return requested artifacts, tests, evidence, residuals and stop reason
 ```
 

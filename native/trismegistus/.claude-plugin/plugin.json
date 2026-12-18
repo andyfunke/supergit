@@ -1,6 +1,6 @@
 {
   "name": "trismegistus",
-  "version": "0.6.2",
+  "version": "0.7.1",
   "description": "Generate tests from intended behavior first. Lower toward working software, return counterexamples to faulty premises and recheck affected consumers.",
   "author": {
     "name": "andyfunke"
@@ -9,7 +9,7 @@
   "dependencies": [
     {
       "name": "supergit",
-      "version": "^1.1.0",
+      "version": "^1.2.0",
       "marketplace": "supergit"
     }
   ]

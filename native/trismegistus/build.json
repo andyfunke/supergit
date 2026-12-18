@@ -1,14 +1,14 @@
 {
-  "version": "0.6.2",
+  "version": "0.7.1",
   "sources": {
     "consumer": "https://github.com/andyfunke/trismegistus",
-    "version": "0.6.1",
-    "tree": "887de8c173bb0e93d1e4aa3cad4f1e58c9677ead",
+    "version": "0.7.0",
+    "tree": "2d88f2e9dbdf9018ef1798bb03bece6927bbd8a7",
     "supergit": {
-      "commit": "eed97e581a5fc2e331814b8ac1178f7cb973db8f",
-      "ref": "supergit--v1.1.1",
-      "version": "1.1.1"
+      "commit": "22fb5217883e78ceb7498d26137a621c5b9065bb",
+      "ref": "supergit--v1.2.0",
+      "version": "1.2.0"
     },
-    "digest": "03bc3b7b54e85b6adbbeb082ee1529b2ed2a913360f12efea949c5e941303a23"
+    "digest": "2c29668cdfd34b59d8295c5a4e18ace8857940b2ac9ed2eefd4b12e92dd83a66"
   }
 }
