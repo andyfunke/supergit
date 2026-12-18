@@ -2,6 +2,16 @@
 
 Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit owns the [hashkey doctrine](skills/supergit/references/doctrine.md) shared by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
 
+## What closes a patch epoch?
+
+A passing test receipt and the exact object literal it tested must agree in both directions. Freeze the design, Git parent, write zones, tests, allowed variations and objective before generation. A candidate cannot compensate for a failed check with a better score.
+
+- `supergit plan` constructs a bounded set of replacements inside authorized byte ranges.
+- `supergit complete` validates the independently approved result and commits only the designated paths on the current branch. The tree holds the literal and the commit trailers carry the receipt. Nothing is pushed.
+- `supergit verify-pair` reconstructs the pairing from Git, the contract and the approval, even after the checkout changes.
+
+Run `python3 examples/patch_epoch.py` for a [temporary Git demonstration](examples/patch_epoch.py). The [contract format and trust boundaries](skills/supergit/references/doctrine.md#patch-convergence-and-the-approval-contract) explain why an independent runner and protected workspace still matter.
+
 ## Native marketplace
 
 Install either or both skills from `andyfunke/supergit`. The marketplace packages include the latest compatible stable Supergit instructions, doctrine and scripts available at build time. Each consumer uses its own packaged files. You can update through the native client without running an npm updater.
@@ -89,7 +99,7 @@ For a runnable example see [the delivery walkthrough](skills/supergit/references
 In a virtual environment install the tagged package for CI or the legacy consumer scripts.
 
 ```sh
-python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.1.1'
+python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.2.0'
 supergit-hash key demo obligation export/expired
 supergit --help
 ```

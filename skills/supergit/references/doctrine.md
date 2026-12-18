@@ -1,4 +1,4 @@
-# Supergit 1.0 · Hashkeys and epochs
+# Supergit 1.2 · Hashkeys and epochs
 
 A run MUST open the registry before interpreting inputs. Capture raw submissions first. On continuation, load the named parent snapshot, validate its manifest and reuse its identities, decisions, residuals and evidence. Record unavailable history as a gap. Never silently restart a continuation.
 
@@ -76,6 +76,28 @@ python3 scripts/supergit/hashing.py revision claim.json
 ```
 
 The first command returns `demo:a3496f998d659bf8fd3e`. Use `-` to read standard input.
+
+## Patch convergence and the approval contract
+
+A completed software patch has **two inseparable artifacts**. The first is the approved passing receipt, including the frozen suite, observed run and judgments. The second is the exact object literal supplied to that run. Here a literal is the actual bytes of every designated file in its parent context. A summary, reconstructed equivalent, latest checkout or test design cannot substitute for either artifact.
+
+**Before generation**, pin the original design, parent Git commit, suite and oracle, authorized change zones, prohibited effects, affected readers, required predicates, ranking rule, approval authority and finite allowance. The generator may propose alternatives. It cannot approve itself, widen the zone, change the oracle or trade a failed predicate for a lower cost. A changed target requires a newly authorized contract. Keep the earlier counterexample.
+
+**Prevent collateral edits.** Give the generator a read-only baseline and only the designated replacement slots. Materialize candidates separately. Reconstruct protected content from the original bytes. Check the whole assembled result, dependent behavior and relevant absences. An in-zone edit can break an out-of-zone consumer without altering its bytes. Isolate the runner and restrict permissions before executing code. A digest detects drift. It cannot prevent an unrestricted process from writing elsewhere.
+
+**Search under constraints.** Permute only interchangeable units and interpolate only over declared values or bounds. Reject hard failures before ranking. Retain the object and observations for each attempt. Send a failing witness upward to its responsible obligation and lower the smallest authorized repair. Recheck affected readers and joins. The convergence target is contract fulfillment. An objective ranks feasible alternatives. Claim optimality only over a fully enumerated domain or a proven bound. An incomplete search yields a bounded result. No reliability theorem for arbitrary model outputs follows from this procedure.
+
+**Close on Git.** For each completed patch epoch, commit exactly the approved paths once on the current branch. Preserve unrelated staged and unstaged edits. Use normal Git identity, signing and hooks. Leave pushes to separate authorization. The ordinary commit tree stores the literal. Its Supergit trailers carry the keyed dimensions and the passing receipt. From a receipt, recover the contract, candidate and exact file hashes. From the commit, recover the parent and blobs, recompute the candidate and compare the receipt with independently retained approval. The epoch remains open until both directions verify. Keep failed attempts and test-only scans in the evidence ledger. Never manufacture an empty commit for a scan.
+
+### Finite Git adapter
+
+This adapter supports existing regular files, one half-open byte interval per path and finite UTF-8 substitutions. It requires exhaustive coverage. Other workflows may use a different approved stopping rule and must state its bounds. Run from a repository root with the installed CLI or substitute `python3 /absolute/path/to/skill/scripts/index.py` for `supergit`.
+
+1. Freeze a contract with exactly `epoch` (semantic slug), `parent` (full current commit), `design` and `suite` (SHA-256 receipts), `checks` (G1 through G6 plus named behavioral predicates), `objective` (nonnegative integer loss to minimize), `budget` (maximum assignments) and `files`. Each relative file maps to an object such as `{"start":6,"end":8,"parts":[["P"],["P","Q"]],"permute":true}`. Use opaque check IDs and paths suitable for commit history. Keep sensitive raw logs outside Git.
+2. Use `supergit plan contract.json CONTRACT_PIN`. Each pin is the canonical JSON revision supplied by the trusted owner or verifier. The plan lists replacement text and full file hashes. Repeated assignments consume budget but identical literals share one evaluation. Exit 1 indicates unexplored alternatives. Plan never edits files.
+3. Independently test the literal in the frozen parent environment. Retain exact raw observations, runner identity, configuration and all rejected results. Freeze evidence with `contract` (pin), `approved` (candidate ID), `results` keyed by every candidate and `passage`. Each result contains `checks` (explicit booleans), `loss` and `receipt` (revision of its receipt). The winner's passage contains exactly `contract`, `candidate`, `files` (whole-file SHA-256 map), `checks`, `suite` and `run` (raw observation digest). Break equal loss by lowest candidate digest. Require an independently trusted evidence revision. Anyone able to invent both the results and approval pin can fake an evaluation.
+4. Materialize only the approved bytes in the worktree. Leave those paths unstaged. Run `supergit complete contract.json CONTRACT_PIN evidence.json APPROVAL_PIN -m "Describe the patch"`. This checks the parent, worktree and evidence before invoking `git commit --only`. The receipt is stored in the commit message. Keep the contract and approval files externally for replay. Use a single writer and trusted Git hooks. A hook or concurrent writer can still change a commit. A post-commit mismatch requires inspection of the actual HEAD before retrying. No history is rewritten.
+5. Run `supergit verify-pair contract.json CONTRACT_PIN evidence.json APPROVAL_PIN COMMIT_ID`. This replays selection, checks the original receipt and reads Git blobs even if the working files have changed. It verifies correspondence. Execution truth, the sufficiency of the oracle and causal attribution still require a trustworthy test runner.
 
 ## Ten layers per epoch
 

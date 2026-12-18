@@ -11,6 +11,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
+      - run: python examples/patch_epoch.py
       - run: python -m pip install .
       - run: supergit-hash key demo obligation export/expired
       - uses: actions/setup-node@v4

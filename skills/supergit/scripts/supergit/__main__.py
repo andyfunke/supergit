@@ -11,6 +11,21 @@ from .hashing import parse, revision
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    for operation, help_text in [
+        ("plan", "Enumerate constrained patch candidates"),
+        ("complete", "Commit an approved patch on the current branch"),
+        ("verify-pair", "Recover a passing receipt and its exact Git object"),
+    ]:
+        cmd = commands.add_parser(operation, help=help_text)
+        cmd.add_argument("contract", type=Path)
+        cmd.add_argument("pin", help="Trusted contract revision")
+        if operation != "plan":
+            cmd.add_argument("evidence", type=Path)
+            cmd.add_argument("approval", help="Trusted approval revision")
+        if operation == "complete":
+            cmd.add_argument("-m", "--subject", required=True)
+        if operation == "verify-pair":
+            cmd.add_argument("commit")
     scan = commands.add_parser("scan")
     for name in ("design", "spec", "source"):
         scan.add_argument(name, type=Path)
@@ -26,6 +41,11 @@ def main():
     trace.add_argument("direction", choices=("up", "down"))
     args = parser.parse_args()
     try:
+        if args.command in ("plan", "complete", "verify-pair"):
+            from .patch import run
+            outcome = run(args)
+            print(json.dumps(outcome, indent=2, sort_keys=True))
+            return int(not outcome.get("exhausted", True))
         if args.command == "trace":
             epoch = verify(parse(args.file.read_bytes()), args.digest)
             pending, result = [args.pin], {}
