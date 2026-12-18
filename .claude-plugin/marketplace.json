@@ -11,10 +11,7 @@
     },
     {
       "name": "trismegistus",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/andyfunke/trismegistus.git"
-      },
+      "source": "./native/trismegistus",
       "description": "Generate tests from intended behavior first. Lower toward working software, return counterexamples to faulty premises and recheck affected consumers.",
       "dependencies": [
         {
@@ -25,10 +22,7 @@
     },
     {
       "name": "triple-hecate",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/andyfunke/triple-hecate.git"
-      },
+      "source": "./native/triple-hecate",
       "description": "Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.",
       "dependencies": [
         {

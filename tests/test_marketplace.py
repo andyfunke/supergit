@@ -39,7 +39,23 @@ class Marketplace(unittest.TestCase):
     def test_shared_dependencies(self):
         listing = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         entries = {item["name"]: item for item in listing["plugins"]}
+        codex = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        plugins = {p["name"]: p for p in codex["plugins"]}
         for name in ("trismegistus", "triple-hecate"):
-            self.assertEqual(entries[name]["dependencies"], [{"name": "supergit", "version": "^1.1.0"}])
-            self.assertEqual(entries[name]["source"], {
-                "source": "url", "url": f"https://github.com/andyfunke/{name}.git"})
+            path = f"./native/{name}"
+            self.assertEqual(entries[name]["source"], path)
+            self.assertEqual(plugins[name]["source"], {"source": "local", "path": path})
+            package = ROOT / path
+            skill = package / "skills" / name
+            build = json.loads((package / "build.json").read_text())
+            dependency = json.loads((skill / "supergit.json").read_text())
+            self.assertEqual(entries[name]["dependencies"], [dependency])
+            for client in (".claude-plugin", ".codex-plugin"):
+                plugin = json.loads((package / client / "plugin.json").read_text())
+                self.assertEqual(plugin["version"], build["version"])
+                self.assertEqual(plugin["name"], name)
+            self.assertIn("(SUPERGIT.md)", (skill / "SKILL.md").read_text())
+            version = build["sources"]["supergit"]["version"]
+            self.assertIn("# Supergit " + version, (skill / "SUPERGIT.md").read_text())
+            self.assertTrue((skill / "references/doctrine.md").is_file())
+            self.assertTrue((skill / "scripts/index.py").is_file())

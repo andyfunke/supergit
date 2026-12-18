@@ -2,45 +2,59 @@
 
 Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit owns the [hashkey doctrine](skills/supergit/references/doctrine.md) shared by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
 
-## Install a dependent skill
+## Native marketplace
 
-Choose either command in each pair. The first installation brings in Supergit. The other reuses it within the same scope.
+Install either or both skills from `andyfunke/supergit`. The marketplace packages include the latest compatible stable Supergit instructions, doctrine and scripts available at build time. Each consumer uses its own packaged files. You can update through the native client without running an npm updater.
 
-**Claude Code** · The shared marketplace resolves both plugins from their own repositories.
+### Claude Code
 
 ```sh
 claude plugin install trismegistus --marketplace andyfunke/supergit
 claude plugin install triple-hecate --marketplace andyfunke/supergit
 ```
 
-For a team project, run `claude plugin marketplace add andyfunke/supergit --scope project` once and install `trismegistus@supergit` or `triple-hecate@supergit` with `claude plugin install` and `--scope project`.
+For automatic updates, open `/plugin`, choose **Marketplaces → supergit**, and enable **Auto-update** once. Claude checks installed plugins in the background. Restart or reload plugins to pick up updates. Your client or organization may disable automatic updates.
 
-**Codex project** · Run from the project root with Node 20+. Each command installs missing project skills using the skills CLI. Keep `skills-lock.json`. Use the paired update commands below to resolve compatible releases. Profile installations are separate so a checkout stays portable. Direct single-skill copies bypass dependency resolution.
+For an immediate manual update, refresh the catalog and update whichever plugins you use.
+
+```sh
+claude plugin marketplace update supergit
+claude plugin update trismegistus@supergit
+claude plugin update triple-hecate@supergit
+```
+
+A catalog refresh alone leaves installed Claude plugins unchanged. The standalone `supergit@supergit` entry can show an older version until it updates separately. The consumer loads its own compatible copy even in that case.
+
+### Codex
+
+```sh
+codex plugin marketplace add andyfunke/supergit
+codex plugin add trismegistus@supergit
+codex plugin add triple-hecate@supergit
+```
+
+To refresh the marketplace and its installed plugins, run the native command.
+
+```sh
+codex plugin marketplace upgrade supergit
+```
+
+Restart Codex to use the refreshed skills. Use `codex plugin list` to check the installed versions.
+
+## Update a dependent skill
+
+If you already use `trismegistus@supergit` or `triple-hecate@supergit`, follow the native steps above. The first refresh switches from separate source repositories to the generated packages. The plugin version can advance when only Supergit changes. See [package provenance](native/README.md).
+
+For a legacy Claude installation such as `trismegistus@trismegistus`, install the corresponding `@supergit` plugin once at the same scope and disable the old entry to avoid duplicate invocations. For a Codex project with files under `.agents/skills`, a marketplace upgrade cannot replace those files. Choose either the profile plugin or the project-local path below. Review any local edits before retiring project copies.
+
+### Optional project-local Codex installation
+
+Use this path for projects that check skills and `skills-lock.json` into Git. Run from the project root with Node 20+ and Git. Append `--update` to refresh an existing project copy.
 
 ```sh
 npx --yes github:andyfunke/supergit trismegistus
 npx --yes github:andyfunke/supergit triple-hecate
 ```
-
-## Update a dependent skill
-
-For a Codex project, choose the consumer to refresh.
-
-```sh
-npx --yes github:andyfunke/supergit trismegistus --update
-npx --yes github:andyfunke/supergit triple-hecate --update
-```
-
-The installer stages the requested consumer and selects the newest stable Supergit tag satisfying its range and that of the other installed consumer. Both currently require `^1.1.0` (at least 1.1.0, below 2.0.0). Earlier consumer copies without range metadata accept 1.x. Resolve local edits before updating. The command preserves unrelated skills and refuses untracked replacements. A generic skills update does not coordinate these dependencies.
-
-For Claude Code, use the same command with `--claude`. This refreshes the marketplace, updates the consumer in its installed scope, updates Supergit if necessary and verifies the enabled pair. Claude performs the updates sequentially. If interrupted, rerun the command. A native consumer-only update may leave an existing dependency at its previous version.
-
-```sh
-npx --yes github:andyfunke/supergit trismegistus --update --claude
-npx --yes github:andyfunke/supergit triple-hecate --update --claude
-```
-
-Restart Claude Code after updates. For the original separate marketplaces, register `andyfunke/supergit` once before using this command.
 
 ## Install Supergit alone
 
@@ -82,4 +96,4 @@ supergit --help
 
 ## Maintain the marketplace
 
-Edit the doctrine once in this repository. Run `python3 -m unittest discover -s tests`. Keep both plugin manifests, the skill and Python package at one version. Run `npm install` and `node --test tests/update.test.cjs`. Publish both `supergit--vX.Y.Z` and `vX.Y.Z` on the same release commit. Claude and Codex resolve the prefixed tags. Keep each consumer’s supergit.json and Claude manifests in sync with this catalogue. Update Claude with `claude plugin marketplace update supergit` then `claude plugin update supergit@supergit --scope project`. In Codex run `codex plugin marketplace upgrade supergit` then `codex plugin add supergit@supergit`. Restart the client after updating.
+Edit the doctrine once in this repository. Run `python3 -m unittest discover -s tests`. Keep both plugin manifests, the skill and Python package at one version. Run `npm install` and `node --test tests/update.test.cjs`. Publish both `supergit--vX.Y.Z` and `vX.Y.Z` on the same release commit. Claude and Codex resolve the prefixed tags. Keep each consumer’s supergit.json and Claude manifests in sync with this catalogue. See the [native build procedure](native/README.md).

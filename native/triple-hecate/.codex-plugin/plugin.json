@@ -1,0 +1,11 @@
+{
+  "name": "triple-hecate",
+  "version": "0.4.2",
+  "description": "Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.",
+  "author": {
+    "name": "andyfunke",
+    "url": "https://github.com/andyfunke"
+  },
+  "repository": "https://github.com/andyfunke/triple-hecate",
+  "skills": "./skills/"
+}

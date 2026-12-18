@@ -168,12 +168,15 @@ function updateClaude(name) {
   if (!ranges.length) throw Error('Cannot verify the updated Claude plugin')
   const release = latest(ranges)
   const sg = installed.find(p => p.id === 'supergit@supergit')
-  if (!sg || sg.version !== release.version) {
+  // Claude can suffix a resolved tag with its abbreviated commit.
+  const matches = plugin => plugin && (plugin.version === release.version ||
+    plugin.version === release.version + '-' + release.commit.slice(0, 12))
+  if (!matches(sg)) {
     run(sg ? 'update' : 'install', 'supergit@supergit', '--scope', scope)
   }
   const final = list().filter(p => p.scope === scope)
   const actual = final.find(p => p.id === 'supergit@supergit')
-  if (actual?.version !== release.version || !actual.enabled || !final.find(p => p.id === id)?.enabled) {
+  if (!matches(actual) || !actual.enabled || !final.find(p => p.id === id)?.enabled) {
     throw Error('Claude did not enable the pair with Supergit ' + release.version + '. Check claude plugin list.')
   }
   console.log('Verified ' + id + ' with Supergit ' + release.version + ' (' + scope + ')')

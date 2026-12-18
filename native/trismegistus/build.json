@@ -1,0 +1,14 @@
+{
+  "version": "0.6.2",
+  "sources": {
+    "consumer": "https://github.com/andyfunke/trismegistus",
+    "version": "0.6.1",
+    "tree": "887de8c173bb0e93d1e4aa3cad4f1e58c9677ead",
+    "supergit": {
+      "commit": "eed97e581a5fc2e331814b8ac1178f7cb973db8f",
+      "ref": "supergit--v1.1.1",
+      "version": "1.1.1"
+    },
+    "digest": "03bc3b7b54e85b6adbbeb082ee1529b2ed2a913360f12efea949c5e941303a23"
+  }
+}

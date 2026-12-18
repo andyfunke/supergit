@@ -60,3 +60,15 @@ test('modified consumer fails before fetching and retains local files', () => {
     fs.rmSync(root, { recursive: true })
   }
 })
+
+test('native packages contain exactly the indexed tree and a compatible release', () => {
+  const { digest } = require('../install.cjs')
+  const semver = require('semver')
+  for (const name of ['trismegistus', 'triple-hecate']) {
+    const dir = join(__dirname, '..', 'native', name)
+    const skill = join(dir, 'skills', name)
+    const { sources } = JSON.parse(fs.readFileSync(join(dir, 'build.json')))
+    assert.equal(digest(skill), sources.digest)
+    assert.ok(semver.satisfies(sources.supergit.version, requirement(skill)))
+  }
+})

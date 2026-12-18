@@ -1,0 +1,16 @@
+---
+name: trismegistus
+description: Use for Trismegistus, Testgen, test-first lowering and bidirectional repair of software requirements, tests, pseudocode, implementation and joins.
+---
+
+# Trismegistus 0.6.1
+
+Read `references/trismegistus.md`. Begin from a software obligation. A prior implementation is optional.
+
+1. Before each pass, read [Supergit 1.1.1](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional.
+2. Establish the requested endpoint, root promise, target, permissions, examples, adverse cases and finite shared allowance. Respect design-only and review-only requests.
+3. Run Testgen (§3.1). Derive discriminating executable expectations, permutations, exclusions, counterexamples and lawful variants from intended behavior. Return ambiguities upward. Freeze the test inventory and independent oracle before candidate pseudocode or code. Preserve retrospective status for existing implementations.
+4. Lower to the requested endpoint. Retain the parent join. Observe actual consumption and trace results backward. For test-only requests stop with tests and coverage. Triple Hecate handles general specification transformation when paired.
+5. Return evidence or a counterexample upward. Try to satisfy every child while violating the parent. When that succeeds, repair the decomposition. Distinguish a defective test, crossing, implementation, assignment and ambiguous goal. Never silently redefine the user's requirement.
+6. Send the smallest permitted correction down. Reopen affected readers, watched absences, joins and alternatives. Preserve supported results and each caller's continuation. Recheck the assembled root on current revisions.
+7. Apply G1 Necessity, G2 Sufficiency, G3 Discrimination, G4 Composition, G5 Reconstruction and G6 Closure separately. Gate states are OPEN (untouched), PASS (established), FAIL (refuted), MISSING_EVIDENCE (examined but insufficiently supported) and STALE (lost currency). Require six current passes on one bounded claim. Preserve failed attempts and reopen affected consumers. NULLIFIED is a disposition after demonstrated absence of consequential meaning. Preserve a tombstone. Missing evidence or ambiguity never proves nullity. Return evidence, bounded coverage and stop reason. Follow §3 for all six judgments. A Testgen pass cannot qualify a product.
