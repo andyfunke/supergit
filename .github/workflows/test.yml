@@ -7,12 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
       - run: python examples/patch_epoch.py
       - run: python -m pip install .
+      - name: Replay the frozen Supergit ledger-reader patch from Git
+        run: supergit replay 5dface28386c550c3021d66f35be4057deb986bd --approval a8800538a8c747a443bce82df4563b63e4b2eb5ba13322c00fcc00bb5828f218
       - run: supergit-hash key demo obligation export/expired
       - uses: actions/setup-node@v4
         with:

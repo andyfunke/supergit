@@ -12,7 +12,7 @@ Optional corpus profiles supply domain evidence inside the tiers. Pin the select
 
 ## First action on every invocation (§0)
 
-Before each pass, read [Supergit 1.2.0](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional. Record activation, the parent snapshot, evidence locations and gaps. Apply this in both modes and on every restart.
+Before each pass, read [Supergit 1.3.0](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory. Supergit governs identity, revisions, receipts, correspondence and invalidation. If unavailable, mark integrity incomplete and keep results provisional. Record activation, the parent snapshot, evidence locations and gaps. Apply this in both modes and on every restart.
 
 > And we fairies, that do run
 > By the triple Hecate's team …

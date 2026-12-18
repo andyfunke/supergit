@@ -15,6 +15,16 @@ Use the full commit hash from the repository root. **Only replay code you trust.
 
 A successful replay prints `PASS`, the recovered contract and receipt, the Git tree ID, the ordered test inventory and the fresh result. Any failed, skipped or missing test, changed archive, extra path, divergent object or mismatched run blocks success. Earlier commits that only recorded hashes cannot supply the missing originals. See [how to freeze a replayable epoch](skills/supergit/references/doctrine.md#git-only-replay).
 
+### Replay Supergit’s own patch
+
+[This ledger-reader commit](https://github.com/andyfunke/supergit/commit/5dface28386c550c3021d66f35be4057deb986bd) was made by `supergit complete`. Run this in a full clone.
+
+```sh
+python3 -B skills/supergit/scripts/index.py replay 5dface28386c550c3021d66f35be4057deb986bd
+```
+
+The expected outcome is 33 successful Python tests. The rejected alternative read commit headers instead of the message and failed four tests. This is a self-reviewed demonstration. The archived approval digest is `a8800538a8c747a443bce82df4563b63e4b2eb5ba13322c00fcc00bb5828f218`. The five Node installer checks run separately in CI.
+
 ## What closes a patch epoch?
 
 A passing test receipt and the exact object literal it tested must agree in both directions. Freeze the design, Git parent, write zones, tests, allowed variations and objective before generation. A candidate cannot compensate for a failed check with a better score.
