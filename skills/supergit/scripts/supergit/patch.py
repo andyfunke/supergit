@@ -149,7 +149,7 @@ def verify_receipt(receipt, pin, key, hashes, checks, suite):
 def read_ledger(head):
     """Recover the receipt and reconstruct its object from Git, without a checkout."""
     require(re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", head), "Use a full commit ID")
-    message = git("show", "-s", "--format=%B", head).decode()
+    message = git("cat-file", "commit", head).partition(b"\n\n")[2].decode()
     fields = {}
     for line in message.splitlines():
         if line.startswith("Supergit-"):
