@@ -17,7 +17,10 @@
       },
       "description": "Generate tests from intended behavior first. Lower toward working software, return counterexamples to faulty premises and recheck affected consumers.",
       "dependencies": [
-        "supergit"
+        {
+          "name": "supergit",
+          "version": "^1.1.0"
+        }
       ]
     },
     {
@@ -28,7 +31,10 @@
       },
       "description": "Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.",
       "dependencies": [
-        "supergit"
+        {
+          "name": "supergit",
+          "version": "^1.1.0"
+        }
       ]
     }
   ]

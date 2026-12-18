@@ -40,6 +40,6 @@ class Marketplace(unittest.TestCase):
         listing = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         entries = {item["name"]: item for item in listing["plugins"]}
         for name in ("trismegistus", "triple-hecate"):
-            self.assertEqual(entries[name]["dependencies"], ["supergit"])
+            self.assertEqual(entries[name]["dependencies"], [{"name": "supergit", "version": "^1.1.0"}])
             self.assertEqual(entries[name]["source"], {
                 "source": "url", "url": f"https://github.com/andyfunke/{name}.git"})

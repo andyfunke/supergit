@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "andyfunke-supergit"
-version = "1.0.0"
+version = "1.1.0"
 requires-python = ">=3.8"
 description = "Hashkeys and bidirectional design-to-AST indexing"
 readme = "README.md"
