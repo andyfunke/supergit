@@ -2,7 +2,27 @@
 
 Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit owns the [hashkey doctrine](skills/supergit/references/doctrine.md) shared by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
 
-## Install once
+## Install a dependent skill
+
+Choose either command in each pair. The first installation brings in Supergit. The other reuses it within the same scope.
+
+**Claude Code** · The shared marketplace resolves both plugins from their own repositories.
+
+```sh
+claude plugin install trismegistus --marketplace andyfunke/supergit
+claude plugin install triple-hecate --marketplace andyfunke/supergit
+```
+
+For a team project, run `claude plugin marketplace add andyfunke/supergit --scope project` once and install `trismegistus@supergit` or `triple-hecate@supergit` with `claude plugin install` and `--scope project`.
+
+**Codex project** · Run from the project root with Node 20+. Each command installs missing project skills using the skills CLI. Keep `skills-lock.json` and use `npx skills update` for upgrades. Existing project skills are preserved. Profile installations are separate so a checkout stays portable. Direct single-skill copies bypass dependency resolution.
+
+```sh
+npx --yes https://github.com/andyfunke/supergit/archive/refs/heads/main.tar.gz trismegistus
+npx --yes https://github.com/andyfunke/supergit/archive/refs/heads/main.tar.gz triple-hecate
+```
+
+## Install Supergit alone
 
 **Claude Code** · Run from a software project to enable the skill for that project.
 

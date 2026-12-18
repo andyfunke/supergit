@@ -1,0 +1,9 @@
+{
+  "name": "andyfunke-supergit-installer",
+  "version": "1.0.0",
+  "private": true,
+  "bin": {"supergit-install": "install.cjs"},
+  "files": ["install.cjs"],
+  "engines": {"node": ">=20"},
+  "dependencies": {"skills": "1.11.0"}
+}

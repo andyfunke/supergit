@@ -20,7 +20,7 @@ class Marketplace(unittest.TestCase):
                                       (".agents/plugins", ".codex-plugin")]:
             listing = read(marketplace + "/marketplace.json")
             plugin = read(manifest + "/plugin.json")
-            entry, = listing["plugins"]
+            entry, = [item for item in listing["plugins"] if item["name"] == "supergit"]
             self.assertEqual(plugin["version"], version)
             self.assertEqual(listing["name"], "supergit")
             self.assertEqual(entry["name"], plugin["name"])
@@ -35,3 +35,11 @@ class Marketplace(unittest.TestCase):
         self.assertIn(b"scan", run("scripts/index.py", "--help"))
         key = run("scripts/supergit/hashing.py", "key", "demo", "obligation", "export/expired")
         self.assertEqual(json.loads(key)["key"], "demo:a3496f998d659bf8fd3e")
+
+    def test_shared_dependencies(self):
+        listing = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        entries = {item["name"]: item for item in listing["plugins"]}
+        for name in ("trismegistus", "triple-hecate"):
+            self.assertEqual(entries[name]["dependencies"], ["supergit"])
+            self.assertEqual(entries[name]["source"], {
+                "source": "url", "url": f"https://github.com/andyfunke/{name}.git"})
