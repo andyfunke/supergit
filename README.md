@@ -18,8 +18,8 @@ For a team project, run `claude plugin marketplace add andyfunke/supergit --scop
 **Codex project** · Run from the project root with Node 20+. Each command installs missing project skills using the skills CLI. Keep `skills-lock.json` and use `npx skills update` for upgrades. Existing project skills are preserved. Profile installations are separate so a checkout stays portable. Direct single-skill copies bypass dependency resolution.
 
 ```sh
-npx --yes https://github.com/andyfunke/supergit/archive/refs/heads/main.tar.gz trismegistus
-npx --yes https://github.com/andyfunke/supergit/archive/refs/heads/main.tar.gz triple-hecate
+npx --yes github:andyfunke/supergit trismegistus
+npx --yes github:andyfunke/supergit triple-hecate
 ```
 
 ## Install Supergit alone
