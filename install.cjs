@@ -89,6 +89,12 @@ function apply(root, changes, current) {
   }
 }
 
+function latest(ranges) {
+  const tags = execFileSync('git', ['ls-remote', '--tags', 'https://github.com/andyfunke/supergit.git',
+    'supergit--v*'], { encoding: 'utf8' })
+  return select(tags, ranges)
+}
+
 function install(consumer, update) {
   for (const path of ['.agents', '.agents/skills', lock]) {
     if (exists(path)?.isSymbolicLink()) throw Error('Refusing linked path ' + path)
@@ -108,6 +114,7 @@ function install(consumer, update) {
     }
   }
   fs.mkdirSync('.agents/skills', { recursive: true })
+  let applied = false
   const root = fs.mkdtempSync('.agents/.supergit-')
   try {
     const changes = []
@@ -126,9 +133,7 @@ function install(consumer, update) {
           current.skills.supergit.computedHash !== digest(sg))) {
         throw Error('Preserving untracked or modified Supergit')
       }
-      const tags = execFileSync('git', ['ls-remote', '--tags', 'https://github.com/andyfunke/supergit.git',
-        'supergit--v*'], { encoding: 'utf8' })
-      const release = select(tags, ranges)
+      const release = latest(ranges)
       if (!exists(directory('supergit')) || current.skills.supergit?.commit !== release.commit) {
         current.skills.supergit = stage(root, 'supergit', release)
         changes.unshift('supergit')
@@ -136,8 +141,9 @@ function install(consumer, update) {
       console.log('Selected Supergit ' + release.version)
     }
     if (changes.length) apply(root, changes, current)
+    applied = true
   } finally {
-    if (!fs.readdirSync(root).some(file => file.startsWith('old-'))) {
+    if (applied || !fs.readdirSync(root).some(file => file.startsWith('old-'))) {
       fs.rmSync(root, { recursive: true, force: true })
     } else {
       console.error('Previous files retained in ' + root)
@@ -145,14 +151,43 @@ function install(consumer, update) {
   }
 }
 
+function updateClaude(name) {
+  const run = (...args) => execFileSync('claude', ['plugin', ...args], { stdio: 'inherit' })
+  const list = () => JSON.parse(execFileSync('claude', ['plugin', 'list', '--json'], { encoding: 'utf8' }))
+  const candidates = list().filter(p => [name + '@supergit', name + '@' + name].includes(p.id))
+  if (candidates.length !== 1) throw Error('Expected one installed Claude plugin for ' + name)
+  const { id, scope } = candidates[0]
+  if (!['project', 'user', 'local'].includes(scope)) throw Error('Unsupported Claude scope ' + scope)
+  run('marketplace', 'update', 'supergit')
+  if (id !== name + '@supergit') run('marketplace', 'update', name)
+  run('update', id, '--scope', scope)
+  const installed = list().filter(p => p.scope === scope)
+  const ranges = installed.flatMap(p => consumers.flatMap(n =>
+    [n + '@supergit', n + '@' + n].includes(p.id)
+      ? [requirement(join(p.installPath, 'skills', n))] : []))
+  if (!ranges.length) throw Error('Cannot verify the updated Claude plugin')
+  const release = latest(ranges)
+  const sg = installed.find(p => p.id === 'supergit@supergit')
+  if (!sg || sg.version !== release.version) {
+    run(sg ? 'update' : 'install', 'supergit@supergit', '--scope', scope)
+  }
+  const final = list().filter(p => p.scope === scope)
+  const actual = final.find(p => p.id === 'supergit@supergit')
+  if (actual?.version !== release.version || !actual.enabled || !final.find(p => p.id === id)?.enabled) {
+    throw Error('Claude did not enable the pair with Supergit ' + release.version + '. Check claude plugin list.')
+  }
+  console.log('Verified ' + id + ' with Supergit ' + release.version + ' (' + scope + ')')
+}
+
 if (require.main === module) {
   const [name, flag, ...extra] = process.argv.slice(2)
-  if (!consumers.includes(name) || extra.length || (flag && flag !== '--update')) {
-    console.error('Choose trismegistus or triple-hecate, optionally followed by --update')
+  if (!consumers.includes(name) || (extra.length && (extra.length !== 1 || extra[0] !== '--claude' || !flag)) || (flag && flag !== '--update')) {
+    console.error('Choose trismegistus or triple-hecate, optionally followed by --update [--claude]')
     process.exit(2)
   }
   try {
-    install(name, flag === '--update')
+    if (extra.length) updateClaude(name)
+    else install(name, flag === '--update')
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

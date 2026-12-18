@@ -3,7 +3,7 @@ name: supergit
 description: Use for Supergit, hashkeys, evidence registries, design-to-spec correspondence, reverse AST lookup, epoch verification and selective rechecks. Invoke before Trismegistus or Triple Hecate begins a pass.
 ---
 
-# Supergit 1.1.0
+# Supergit 1.1.1
 
 Read [the doctrine](references/doctrine.md) before interpreting evidence. Use this skill's own directory to resolve scripts. Keep project inputs and results in the target workspace. Never write into the installed plugin.
 

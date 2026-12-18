@@ -38,3 +38,25 @@ test('failed second replacement restores both existing skills and lock', () => {
     fs.rmSync(temp, { recursive: true })
   }
 })
+
+test('modified consumer fails before fetching and retains local files', () => {
+  const { spawnSync } = require('node:child_process')
+  const root = fs.mkdtempSync(join(tmpdir(), 'supergit-edits-'))
+  try {
+    const dir = join(root, '.agents/skills/trismegistus')
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(join(dir, 'SKILL.md'), 'local edit')
+    const lock = JSON.stringify({ version: 2, skills: {
+      trismegistus: { source: 'andyfunke/trismegistus', computedHash: 'old' }
+    } })
+    fs.writeFileSync(join(root, 'skills-lock.json'), lock)
+    const result = spawnSync(process.execPath, [require.resolve('../install.cjs'), 'trismegistus', '--update'],
+      { cwd: root, encoding: 'utf8' })
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Preserving untracked or modified/)
+    assert.equal(fs.readFileSync(join(dir, 'SKILL.md'), 'utf8'), 'local edit')
+    assert.equal(fs.readFileSync(join(root, 'skills-lock.json'), 'utf8'), lock)
+  } finally {
+    fs.rmSync(root, { recursive: true })
+  }
+})

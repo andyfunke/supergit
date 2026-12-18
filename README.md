@@ -33,6 +33,15 @@ npx --yes github:andyfunke/supergit triple-hecate --update
 
 The installer stages the requested consumer and selects the newest stable Supergit tag satisfying its range and that of the other installed consumer. Both currently require `^1.1.0` (at least 1.1.0, below 2.0.0). Earlier consumer copies without range metadata accept 1.x. Resolve local edits before updating. The command preserves unrelated skills and refuses untracked replacements. A generic skills update does not coordinate these dependencies.
 
+For Claude Code, use the same command with `--claude`. This refreshes the marketplace, updates the consumer in its installed scope, updates Supergit if necessary and verifies the enabled pair. Claude performs the updates sequentially. If interrupted, rerun the command. A native consumer-only update may leave an existing dependency at its previous version.
+
+```sh
+npx --yes github:andyfunke/supergit trismegistus --update --claude
+npx --yes github:andyfunke/supergit triple-hecate --update --claude
+```
+
+Restart Claude Code after updates. For the original separate marketplaces, register `andyfunke/supergit` once before using this command.
+
 ## Install Supergit alone
 
 **Claude Code** · Run from a software project to enable the skill for that project.
@@ -66,7 +75,7 @@ For a runnable example see [the delivery walkthrough](skills/supergit/references
 In a virtual environment install the tagged package for CI or the legacy consumer scripts.
 
 ```sh
-python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.1.0'
+python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.1.1'
 supergit-hash key demo obligation export/expired
 supergit --help
 ```
