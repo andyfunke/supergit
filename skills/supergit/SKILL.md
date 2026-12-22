@@ -17,3 +17,6 @@ For a commit hash, use `scripts/index.py recover COMMIT` to inspect the archived
 4. For a Python index run `python3 scripts/index.py scan DESIGN SPEC SOURCE --genesis` using absolute paths from the project. For subsequent scans replace --genesis with `--parent FILE DIGEST`. Save stdout and stderr separately to fresh paths. Use `trace FILE DIGEST PIN up` or `down` to inspect links. See the doctrine for input shapes and exit codes.
 5. Return failures to the smallest responsible premise. Keep unresolved checks pending, reopen affected readers, and obtain fresh observations before recording a clearance. Keep the original design fixed. Leave edits, acceptance and authority to the invoking workflow.
 6. Report epoch, parent, indexed scope, issues, pending work, evidence locations and limitations. Skip the AST adapter for non-Python work. Use the registry rules directly.
+
+## CC-01.1 · Convergence recovery
+Preserve the unfinished claim through convergence recovery. Link the exact stalled attempt, Ada program, Horus operation, observed effect and resumed reader in both directions. Invalidate changed assumptions across old and new readers and joins.
