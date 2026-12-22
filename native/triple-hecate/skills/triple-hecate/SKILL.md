@@ -205,3 +205,6 @@ The primary output is the artifact that was asked for, in its natural form. Alon
 - the convergence axes
 - the residuals
 - the next commission
+
+## CC-01.1 · Convergence recovery
+On a convergence intervention return the smallest recovered distinction, retained alternatives and affected scope to Horus for the saved crossing. Preserve the exact caller, attempt, evidence and program.

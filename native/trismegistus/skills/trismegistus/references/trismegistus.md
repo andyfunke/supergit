@@ -129,7 +129,11 @@ while pending work and shared allowance remain:
     send observations or counterexamples to the responsible owner
     check ready joins and resume each waiting consumer
     after a permitted change, reopen affected decisions and lower again
-    stop on a confirmed cycle or lack of progress
+    on a confirmed cycle or settled non-advancement suspend only the spent method
+    retain the open claim and send its convergence frame through Horus to Lovelace
+    resume on the current observed effect at the earliest affected crossing
+    propagate through every affected reader and join and lower again
+    preserve an evidenced hold when no lawful approach remains
 verify G1 through G6 for each requested claim and current join, including exhaustion
 for each fulfilled software patch, commit approved paths and verify receipt against Git bytes
 return requested artifacts, tests, evidence, residuals and stop reason

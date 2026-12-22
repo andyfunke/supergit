@@ -1,6 +1,6 @@
 {
   "name": "trismegistus",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Generate tests from intended behavior first. Lower toward working software, return counterexamples to faulty premises and recheck affected consumers.",
   "author": {
     "name": "andyfunke"
