@@ -1,6 +1,6 @@
 # Supergit
 
-Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit owns the [hashkey doctrine](skills/supergit/references/doctrine.md) shared by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
+Follow a requirement to the code that implements it, then trace a failed check back to the original promise. Supergit provides the [hash key scheme](skills/supergit/references/doctrine.md) used by [Trismegistus](https://github.com/andyfunke/trismegistus) and [Triple Hecate](https://github.com/andyfunke/triple-hecate). Git stores project history. Supergit records evidence and the work each change reopens.
 
 ## Git-only recovery and replay
 

@@ -77,6 +77,10 @@ python3 scripts/supergit/hashing.py revision claim.json
 
 The first command returns `demo:a3496f998d659bf8fd3e`. Use `-` to read standard input.
 
+## Using keys
+
+Supergit provides the identity scheme and registry rules above, and `scripts/supergit/hashing.py`, which computes a key and a revision. When a project must use keys, and how, is set by the development doctrine that governs the caller.
+
 ## Patch convergence and the approval contract
 
 A completed software patch has **two inseparable artifacts**. The first is the approved passing receipt, including the frozen suite, observed run and judgments. The second is the exact object literal supplied to that run. Here a literal is the actual bytes of every designated file in its parent context. A summary, reconstructed equivalent, latest checkout or test design cannot substitute for either artifact.
