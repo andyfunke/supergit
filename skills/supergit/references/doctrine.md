@@ -77,17 +77,9 @@ python3 scripts/supergit/hashing.py revision claim.json
 
 The first command returns `demo:a3496f998d659bf8fd3e`. Use `-` to read standard input.
 
-## Keyed pieces that travel apart
+## Using keys
 
-Use this whenever something will be reused, sent separately, joined with other text, or consumed by a different actor: specification and doctrine slices, scripts, operators and their inputs and outputs, and every value one step hands to the next.
-
-**One entry, one key.** Each operator, grammar rule, input, output and link is its own node. A stored or transmitted line is `key@revision`, a separator, then the node. The revision covers the node alone, so any line checks by itself wherever it sits. Joining lines adds no identity and removes none.
-
-**Link by reference.** A link names its producer output, consumer input and recipient as `key@revision`. A reader given one entry fetches the others by reference. A reference that does not resolve is reported as unresolved. It is never guessed or rebuilt from nearby text.
-
-**The syntax tree is the record.** Every transformation is a node in it: the input references, the operator, the output references and the step. That includes a worker's reply, a repair, a change to a test and a ruling. History is read by walking references from an output back to its sources, so no second log repeats it. A walk that stops short of a source is a defect in whatever should have written the node. An event that transforms nothing, such as a worker going silent, stays on the open ticket.
-
-**Code writes the hashes.** The step that moves the bytes computes and records the reference. Do not rely on a model to retype a hash. Judge a lookup by what was served.
+Supergit provides the identity scheme and registry rules above, and `scripts/supergit/hashing.py`, which computes a key and a revision. When a project must use keys, and how, is set by the development doctrine that governs the caller.
 
 ## Patch convergence and the approval contract
 
