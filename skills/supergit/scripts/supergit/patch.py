@@ -8,6 +8,7 @@ import subprocess
 from .hashing import mint, parse, revision
 
 GATES = {"G" + str(i) for i in range(1, 7)}
+ABSENT = hashlib.sha256(b"supergit:absent").hexdigest()  # file hash of a path that does not exist
 
 
 def require(condition, reason):
@@ -28,6 +29,45 @@ def git(*args, **kwargs):
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
     require(result.returncode == 0, result.stderr.decode(errors="replace") or "Git failed")
     return result.stdout
+
+
+def zones(spec):
+    """The write zones of one path: a single replace zone, a list of replace zones, a create or a delete."""
+    return spec if isinstance(spec, list) else [spec]
+
+
+def kind(spec):
+    return spec.get("kind", "replace") if isinstance(spec, dict) else "replace"
+
+
+def check_zone(zone):
+    require(isinstance(zone, dict), "Invalid zone")
+    if kind(zone) == "delete":
+        require(set(zone) == {"kind"}, "Invalid zone")
+        return
+    wanted = {"kind", "parts", "permute"} if kind(zone) == "create" else {"start", "end", "parts", "permute"}
+    require(kind(zone) in ("replace", "create") and set(zone) == wanted - ({"kind"} if kind(zone) == "replace" else set()),
+            "Invalid zone")
+    parts = zone["parts"]
+    require(type(zone["permute"]) is bool and isinstance(parts, list) and parts and
+            all(isinstance(p, list) and p and all(isinstance(s, str) for s in p) for p in parts),
+            "Supply nonempty arrays of literal UTF-8 alternatives")
+    if kind(zone) == "replace":
+        require(type(zone["start"]) is int and type(zone["end"]) is int and
+                0 <= zone["start"] <= zone["end"], "Invalid byte range")
+
+
+def check_spec(spec):
+    """A path holds one zone, or a list of replace zones that do not overlap."""
+    if isinstance(spec, list):
+        require(len(spec) > 1, "A list holds at least two zones")
+        for zone in spec:
+            check_zone(zone)
+            require(kind(zone) == "replace", "A list holds replace zones only")
+        ordered = sorted(spec, key=lambda z: (z["start"], z["end"]))
+        require(all(a["end"] <= b["start"] for a, b in zip(ordered, ordered[1:])), "Zones overlap")
+    else:
+        check_zone(spec)
 
 
 def validate(contract, pin):
@@ -53,23 +93,21 @@ def validate(contract, pin):
         require(all(re.fullmatch(r"[a-zA-Z0-9_. -]+", part) and
                     part.lower() not in (".", "..", ".git") for part in path.split("/")),
                 "Invalid repository-relative path")
-        require(set(zone) == {"start", "end", "parts", "permute"}, "Invalid zone")
-        parts = zone["parts"]
-        require(type(zone["permute"]) is bool and isinstance(parts, list) and parts and
-                all(isinstance(p, list) and p and all(isinstance(s, str) for s in p) for p in parts),
-                "Supply nonempty arrays of literal UTF-8 alternatives")
-        require(type(zone["start"]) is int and type(zone["end"]) is int and
-                0 <= zone["start"] <= zone["end"], "Invalid byte range")
+        check_spec(zone)
 
 
 def baseline(contract):
     result = {}
-    for path, zone in contract["files"].items():
+    for path, spec in contract["files"].items():
         row = git("ls-tree", "-z", contract["parent"], "--", path)
+        if kind(spec) == "create":
+            require(not row, "A created path already exists in the parent")
+            result[path] = None
+            continue
         require(row.startswith((b"100644 blob ", b"100755 blob ")) and
                 row.split(b"\t", 1)[1] == path.encode() + b"\0", "Expected a tracked regular file")
         data = git("cat-file", "blob", row.split(b"\t")[0].split()[2].decode())
-        require(zone["end"] <= len(data), "Range exceeds parent file")
+        require(all(z["end"] <= len(data) for z in zones(spec) if kind(z) == "replace"), "Range exceeds parent file")
         result[path] = data
     return result
 
@@ -79,13 +117,28 @@ def choices(files, names, index=0):
         yield {}
         return
     path = names[index]
-    parts = files[path]["parts"]
+    spec = files[path]
+    if kind(spec) == "delete":
+        for rest in choices(files, names, index + 1):
+            yield {path: None, **rest}
+        return
+    for own in zone_choices(zones(spec)):
+        for rest in choices(files, names, index + 1):
+            yield {path: own if isinstance(spec, list) else own[0], **rest}
+
+
+def zone_choices(listed, index=0):
+    """Every text for each zone of one path, as a list in zone order."""
+    if index == len(listed):
+        yield []
+        return
+    parts = listed[index]["parts"]
     indices = range(len(parts))
-    orders = itertools.permutations(indices) if files[path]["permute"] else [indices]
+    orders = itertools.permutations(indices) if listed[index]["permute"] else [indices]
     for order in orders:
         for values in itertools.product(*(parts[i] for i in order)):
-            for rest in choices(files, names, index + 1):
-                yield {path: "".join(values), **rest}
+            for rest in zone_choices(listed, index + 1):
+                yield ["".join(values), *rest]
 
 
 def plan(contract, pin):
@@ -100,15 +153,26 @@ def plan(contract, pin):
             return original, candidates, False
         attempts += 1
         output = render(original, files, replacements)
-        hashes = {path: sha(data) for path, data in output.items()}
+        hashes = {path: ABSENT if data is None else sha(data) for path, data in output.items()}
         key = revision({"contract": pin, "files": hashes})
         candidates[key] = dict(replacements=replacements, hashes=hashes)
     return original, candidates, True
 
 
 def render(original, files, replacements):
-    return {p: data[:files[p]["start"]] + replacements[p].encode() + data[files[p]["end"]:]
-            for p, data in original.items()}
+    output = {}
+    for path, data in original.items():
+        spec, text = files[path], replacements[path]
+        if kind(spec) == "delete":
+            output[path] = None
+        elif kind(spec) == "create":
+            output[path] = text.encode()
+        else:
+            texts = text if isinstance(spec, list) else [text]
+            for zone, new in sorted(zip(zones(spec), texts), key=lambda pair: -pair[0]["start"]):
+                data = data[:zone["start"]] + new.encode() + data[zone["end"]:]
+            output[path] = data
+    return output
 
 
 def choose(contract, pin, candidates, complete, evidence, approval):
@@ -176,9 +240,17 @@ def verify_pair(head, expected):
     for path in files:
         before = git("ls-tree", "-z", parent, "--", path)
         after = git("ls-tree", "-z", head, "--", path)
-        require(before.startswith((b"100644 blob ", b"100755 blob ")) and
-                after.startswith(before[:12]) and after.split(b"\t", 1)[1] == path.encode() + b"\0",
-                "Missing object or changed mode")
+        if not after:  # a delete: the file existed in the parent and is gone in the commit
+            require(before.startswith((b"100644 blob ", b"100755 blob ")), "Missing object or changed mode")
+            hashes[path] = ABSENT
+            continue
+        if not before:  # a create: a regular, non-executable file that the parent lacked
+            require(after.startswith(b"100644 blob ") and after.split(b"\t", 1)[1] == path.encode() + b"\0",
+                    "Missing object or changed mode")
+        else:
+            require(before.startswith((b"100644 blob ", b"100755 blob ")) and
+                    after.startswith(before[:12]) and after.split(b"\t", 1)[1] == path.encode() + b"\0",
+                    "Missing object or changed mode")
         hashes[path] = sha(git("cat-file", "blob", after.split(b"\t")[0].split()[2].decode()))
     key = revision({"contract": fields["Contract"], "files": hashes})
     require(key == fields["Candidate"], "Git bytes differ from the tested object")
@@ -196,8 +268,16 @@ def make_ledger(contract, pin, approval, key, loss, receipt):
     }
 
 
-def commit(contract, original, output, subject, ledger):
-    """Use the ordinary Git index, hooks, identity and signing policy."""
+def chain_ok(parent):
+    """A chained commit stands on a commit that carries its own intact receipt."""
+    fields = read_ledger(parent)
+    require({"Candidate", "Receipt", "Passage", "Contract"} <= fields.keys(), "The parent commit carries no ledger")
+    require(revision(parse(fields["Passage"].encode())) == fields["Receipt"], "Damaged receipt on the parent commit")
+
+
+def commit(contract, original, output, subject, ledger, chain=False):
+    """Use the ordinary Git index, hooks, identity and signing policy. With chain=True the parent is the
+    previous station's commit: its own ledger is checked first (the contract still names it as `parent`)."""
     from pathlib import Path
 
     parent = contract["parent"]
@@ -207,20 +287,29 @@ def commit(contract, original, output, subject, ledger):
     require(git("symbolic-ref", "-q", "HEAD").startswith(b"refs/heads/"), "No current branch")
     require(subject.strip() and len(subject.splitlines()) == 1, "Supply a one-line commit subject")
     require(output != original, "No patch to commit")
+    if chain:
+        chain_ok(parent)
     paths = sorted(output)
     require(not git("diff", "--cached", "--name-only", parent, "--", *paths),
             "Unstage the designated files before completion")
     for path in paths:
         file = Path(path)
-        require(not any(p.is_symlink() for p in [file, *file.parents]) and file.is_file(),
+        require(not any(p.is_symlink() for p in [file, *file.parents]),
                 "Expected a regular file without symlink traversal")
+        if output[path] is None:  # a delete
+            require(not file.exists(), "A deleted file is still in the working tree: " + path)
+            continue
+        require(file.is_file(), "Expected a regular file without symlink traversal")
         require(file.read_bytes() == output[path], "Unapproved working bytes in " + path)
-        mode = git("ls-tree", "-z", parent, "--", path).split()[0]
-        require(bool(file.stat().st_mode & 0o100) == (mode == b"100755"), "Mode changed")
+        row = git("ls-tree", "-z", parent, "--", path).split()
+        require(bool(file.stat().st_mode & 0o100) == (bool(row) and row[0] == b"100755"), "Mode changed")
         oid = git("hash-object", "--no-filters", "--", path).strip()
         require(git("hash-object", "--", path).strip() == oid, "Git filter would change bytes")
     trailers = "\n".join("Supergit-" + name + ": " + value for name, value in ledger.items())
     require(git("rev-parse", "HEAD").decode().strip() == parent, "Parent changed")
+    made = [path for path in paths if output[path] is not None and original[path] is None]
+    if made:  # a new path must be known to the index before `commit --only` can take it
+        git("add", "--", *made)
     git("commit", "--only", "--cleanup=verbatim", "-F", "-", "--", *paths,
         input=(subject + "\n\n" + trailers + "\n").encode())
     head = git("rev-parse", "HEAD").decode().strip()
@@ -253,4 +342,4 @@ def run(args):
         require(git("rev-parse", "HEAD").decode().strip() == contract["parent"], "Parent changed")
         from .replay import archive, execute
         ledger = archive(ledger, contract, evidence, execute(contract, contract["parent"], output))
-    return commit(contract, original, output, args.subject, ledger)
+    return commit(contract, original, output, args.subject, ledger, chain=getattr(args, "chain", False))

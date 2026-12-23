@@ -24,6 +24,7 @@ def main():
             cmd.add_argument("approval", help="Trusted approval revision")
         if operation == "complete":
             cmd.add_argument("-m", "--subject", required=True)
+            cmd.add_argument("--chain", action="store_true", help="the parent is the previous station commit")
         if operation == "verify-pair":
             cmd.add_argument("commit")
     for name in ("recover", "replay", "freeze-suite"):
