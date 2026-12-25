@@ -7,18 +7,47 @@ Hashkeys serve two operational purposes.
 - **Fidelity across transformations.** Preserve each source, extraction, derivation, reconstruction, comparison and ruling as a distinct record. A successor can test a proposed simplification against the original evidence and earlier counterexamples. Repeated summaries alone can gradually erase a constraint.
 - **Exact retrieval.** Put the literal key in the table of contents, the node header and every relation or receipt entry referring to that node. Each receipt has its own identity. Its ledger entry also names the subjects it supports or contradicts. Keep raw bytes unchanged. Resolve a search hit by matching the complete key and pinned revision, never by title, proximity or latest arrival.
 
-### Compatible identity scheme
+### The key says where the node sits
 
-Supergit owns this identity scheme. The literal prefix `ecta:v1` preserves existing addresses. Preserve imported keys and record explicit crosswalks.
+A key is a position in one tree. Parent, children, kind and number are read from the key itself, with no lookup.
 
 ```text
-identity = SHA256(UTF8("ecta:v1|" + namespace + "|" + kind + "|" + slug))
-key      = namespace + ":" + first 20 lowercase hex digits of identity
-revision = SHA256(canonical JSON payload bytes)
-receipt  = SHA256(exact captured bytes)
+key       = namespace + ":" + 20 lowercase hex digits, read as five groups of four
+group     = kind digit (legend below) + number among siblings of that kind, 001 to fff
+unused    = 0000, only at the end. Twenty zeros are the top of the tree
+parent    = the key with its last used group set to 0000
+children  = the keys with one more group used
+revision  = SHA256(canonical JSON payload bytes)
+receipt   = SHA256(exact captured bytes)
 ```
 
-Use lowercase ASCII identifiers for namespace and kind and stable slash-separated lowercase semantic tokens for slug. Exclude position, current verdict and wording. Store the full identity digest and minting tuple. On a prefix collision retain the existing address, use the full digest for the newcomer and record the collision. For `trismegistus-json-v1` use compact UTF-8 JSON, recursively sorted object keys, unescaped Unicode without normalization, ordered arrays and no floats or nonfinite numbers. Keep the revision digest outside the payload.
+| Digit | Kind | May hold |
+|---|---|---|
+| 0 | top | section, piece, handoff, gate, epoch, file |
+| 1 | section | piece |
+| 2 | piece | piece |
+| 3 | handoff | step, file |
+| 4 | gate | step, file |
+| 5 | step | test, attempt |
+| 6 | value | |
+| 7 | test | attempt |
+| 8 | edit | |
+| 9 | case | value, attempt |
+| a | attempt | value, edit |
+| c | canary | |
+| d | function | canary |
+| e | epoch | step, case, file |
+| f | file | function |
+
+`postmark:e00350097004a0010000` is attempt 1 of test 4 of step 9 of epoch 3. `hashing.py position KEY` reads any key and `hashing.py legend` prints the table. A string that is no position is refused.
+
+- **Numbers are given once.** A new sibling takes the next unused number, wherever it stands in the source, so inserting one changes no other key. The reading order is held by the parent.
+- **A moved node is a new node.** It gets a key under its new parent. The unchanged revision shows that the content is the same.
+- **One table holds the names.** The first use of a name under a parent adds one row, key and name. Rows are never changed or removed.
+- **Only nodes have keys.** An event, such as a read or a check, is a receipt and is named by its digest.
+- **Keys quoted in older documents stay as they are.** They are names there, not positions.
+
+For `trismegistus-json-v1` use compact UTF-8 JSON, recursively sorted object keys, unescaped Unicode without normalization, ordered arrays and no floats or nonfinite numbers. Keep the revision digest outside the payload.
 
 A snapshot selects one revision per effective key. Every relationship pins both endpoints as `key@revision`. Retain previous revisions, aliases, tombstones, source spans, runner exposure, capture limits, reasons and forward and reverse links. Separate candidate and effective views. Hashes check captured bytes against a trusted digest. They cannot establish authorship, execution or meaning. If hashing is unavailable, mark temporary IDs `UNHASHED` and limit results to provisional findings.
 
@@ -33,7 +62,7 @@ The following registry and correspondence rules are adapted from [Triple Hecate 
 ### 6.2 Required registry objects
 | Object | Required content |
 |---|---|
-| Node/revision | key, full identity digest, mint tuple, revision digest, previous revision, scope, type, status, payload, provenance |
+| Node/revision | key, name, revision digest, previous revision, scope, type, status, payload, provenance |
 | Receipt | key/revision, raw digest, byte length, media/encoding, capture representation, locator, commission, runner, input snapshot, capture metadata, execution status |
 | Source extraction | exact receipt revision, verified source span or structured path, extracted claim, extraction method, limitations |
 | Relation | typed source and target revision refs, justification, invalidation behavior, status |
@@ -116,7 +145,7 @@ Each epoch freezes all ten layers. Git owns file history, branching and merges. 
 | Layer | Stored contract |
 |---|---|
 | 1 Capture | Exact byte lengths and SHA-256 receipts for design, enumeration and source |
-| 2 Identity | Stable mint tuple and full identity digest for each node |
+| 2 Identity | The key of each node, which gives its position, and its row in the table of names |
 | 3 Revision | Canonical payload digest and complete address |
 | 4 Original design | Frozen map from semantic ID to original clause, immutable across continuation |
 | 5 Enumeration | One row per ID with verbatim clause, intended symbol and dependencies |

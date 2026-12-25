@@ -5,7 +5,7 @@ import itertools
 import re
 import subprocess
 
-from .hashing import mint, parse, revision
+from .hashing import parse, revision
 
 GATES = {"G" + str(i) for i in range(1, 7)}
 
@@ -188,7 +188,7 @@ def verify_pair(head, expected):
 
 def make_ledger(contract, pin, approval, key, loss, receipt):
     return {
-        "Epoch": mint("sg", "epoch", contract["epoch"])["key"] + "@" + pin,
+        "Epoch": contract["epoch"] + "@" + pin,
         "Parent": contract["parent"], "Design": contract["design"], "Contract": pin,
         "Candidate": key, "Approval": approval, "Loss": str(loss),
         "Receipt": revision(receipt),
