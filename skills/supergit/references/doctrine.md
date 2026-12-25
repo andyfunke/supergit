@@ -34,8 +34,7 @@ receipt   = SHA256(exact captured bytes)
 | 8 | edit | |
 | 9 | case | value, attempt |
 | a | attempt | value, edit |
-| c | canary | |
-| d | function | canary |
+| d | function | |
 | e | epoch | step, case, file |
 | f | file | function |
 

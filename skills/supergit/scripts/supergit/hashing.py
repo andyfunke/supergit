@@ -33,7 +33,6 @@ LEGEND = {
     '8': ('edit', ''),
     '9': ('case', '6a'),         # a defect that is watched
     'a': ('attempt', '68'),
-    'c': ('canary', ''),
     'd': ('function', 'c'),
     'e': ('epoch', '59f'),       # one feature, or the whole app
     'f': ('file', 'd'),
