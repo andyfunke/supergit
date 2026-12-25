@@ -121,6 +121,8 @@ def recover(head, approval=None, rerun=False):
     _, candidates, complete = plan(contract, pin)
     key, loss = choose(contract, pin, candidates, complete, evidence, fields["Approval"])
     ledger = make_ledger(contract, pin, fields["Approval"], key, loss, evidence["passage"])
+    if re.fullmatch("sg:[0-9a-f]{20}@" + pin, fields["Epoch"]):
+        ledger["Epoch"] = fields["Epoch"]  # an older commit names its epoch by a hash. It stays as it is
     pair = verify_pair(head, archive(ledger, contract, evidence, report))
     require(report["image"] == revision(image(contract, head, {})) and
             report["suite"] == contract["suite"] and report["runner"] == RUNNER and

@@ -1,10 +1,9 @@
 """Supergit 1.0. Structural evidence for a single Python source per epoch."""
 import ast
 import hashlib
-from argparse import Namespace
 from collections import defaultdict, deque
 
-from .hashing import identifier, parse, revision
+from .hashing import Names, parse, revision, top
 
 FORMAT = "supergit/v1"
 
@@ -78,7 +77,6 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
 
     index = symbols(source)
     nodes, down, up, routes, states = {}, {}, {}, {}, {}
-    identities = {}
     issues = []
     old = parent if parent is not None else {}
     outstanding = set(old.get("failed", []))
@@ -86,17 +84,15 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
     if failed - rules.keys() or cleared - outstanding or failed & cleared:
         raise ValueError("Unknown failure or invalid clearance")
     outstanding = (outstanding | failed) - cleared
+    # Numbers carry on from the parent, so an unchanged name keeps its key.
+    names = Names(old.get("names", []))
+    rule_book, spec_rows = (names.place(top("sg"), "section", s) for s in ("design", "spec"))
+    source_file = names.place(top("sg"), "file", filename)
 
-    def pin(kind, slug, payload):
-        identity = identifier(Namespace(namespace="sg", kind=kind, slug=slug))
-        key = identity["key"]
-        if identities.setdefault(key, identity["identity_sha256"]) != identity["identity_sha256"]:
-            raise ValueError("Identity prefix collision requires manual crosswalk")
-        address = identity["key"] + "@" + revision(payload)
-        record = dict(identity, payload=payload)
-        if address in nodes and nodes[address] != record:
-            raise ValueError("Conflicting address")
-        nodes[address] = record
+    def pin(parent, kind, name, payload):
+        key = names.place(parent, kind, name)
+        address = key + "@" + revision(payload)
+        nodes[address] = dict(key=key, kind=kind, name=name, payload=payload)
         down.setdefault(address, [])
         up.setdefault(address, [])
         return address
@@ -110,7 +106,7 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
         route = routes[name] = {}
         problems = []
         if name in rules:
-            route["design"] = pin("design", name, dict(rule=rules[name]))
+            route["design"] = pin(rule_book, "piece", name, dict(rule=rules[name]))
         else:
             problems.append("orphan")
         if name in outstanding:
@@ -123,7 +119,7 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
             problems.append("duplicate" if entries else "missing")
         else:
             row = entries[0]
-            route["spec"] = pin("spec", name, row)
+            route["spec"] = pin(spec_rows, "piece", name, row)
             if name in rules:
                 link(route["design"], route["spec"])
                 if row["rule"] != rules[name]:
@@ -137,8 +133,7 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
                 payload = dict(file=filename, receipt=captures["source"]["sha256"],
                                symbol=row["symbol"], ast_sha256=tree,
                                path=match["path"], span=match["span"], kind=match["kind"])
-                symbol_id = revision([filename, row["symbol"]])
-                route["ast"] = pin("ast", "python/" + symbol_id, payload)
+                route["ast"] = pin(source_file, "function", row["symbol"], payload)
                 link(route["spec"], route["ast"])
         issues.extend(reason + ":" + name for reason in problems)
         states[name] = dict(rows=revision(entries), requires=dependencies, tree=tree,
@@ -158,7 +153,7 @@ def build(design, spec, source, filename, parent=None, failed=(), cleared=(), ch
         raise ValueError("Only unchanged pending items can be acknowledged")
     return dict(format=FORMAT, epoch=old.get("epoch", -1) + 1,
                 parent=revision(parent) if parent is not None else None,
-                captures=captures, nodes=nodes, routes=routes, down=down, up=up,
+                captures=captures, names=names.rows(), nodes=nodes, routes=routes, down=down, up=up,
                 states=states, issues=sorted(issues), failed=sorted(outstanding),
                 cleared=sorted(cleared), changed=sorted(changed),
                 recheck=recheck, checked=sorted(checked),

@@ -33,8 +33,8 @@ class Marketplace(unittest.TestCase):
             return subprocess.check_output([sys.executable, "-B", *args], cwd=SKILL)
 
         self.assertIn(b"scan", run("scripts/index.py", "--help"))
-        key = run("scripts/supergit/hashing.py", "key", "demo", "obligation", "export/expired")
-        self.assertEqual(json.loads(key)["key"], "demo:a3496f998d659bf8fd3e")
+        key = run("scripts/supergit/hashing.py", "position", "postmark:e00350097004a0010000")
+        self.assertEqual(json.loads(key)["parent"], "postmark:e0035009700400000000")
 
     def test_shared_dependencies(self):
         listing = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())

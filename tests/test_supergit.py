@@ -101,12 +101,13 @@ class Epochs(unittest.TestCase):
         self.assertIn("orphan:bonus", result["issues"])
         self.assertIn("unresolved:compute", result["issues"])
 
-    def test_legacy_key(self):
-        from argparse import Namespace
-        from supergit.hashing import identifier
-        self.assertEqual(identifier(Namespace(namespace="demo", kind="obligation",
-                                              slug="export/expired"))["key"],
-                         "demo:a3496f998d659bf8fd3e")
+    def test_position_key(self):
+        from supergit.hashing import child, position
+        found = position("postmark:e00350097004a0010000")
+        self.assertEqual(found["path"], [("epoch", 3), ("step", 9), ("test", 4), ("attempt", 1)])
+        self.assertEqual(child(found["parent"], "attempt", 1), found["key"])
+        with self.assertRaises(ValueError):
+            position("demo:a3496f998d659bf8fd3e")
 
     def test_pending_is_not_silently_discharged(self):
         import json

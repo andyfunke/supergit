@@ -123,7 +123,7 @@ In a virtual environment install the tagged package for CI or the legacy consume
 
 ```sh
 python3 -m pip install 'git+https://github.com/andyfunke/supergit.git@v1.3.0'
-supergit-hash key demo obligation export/expired
+supergit-hash position postmark:e00350097004a0010000
 supergit --help
 ```
 
