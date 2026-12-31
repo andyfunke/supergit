@@ -1,10 +1,24 @@
 ---
 name: triple-hecate
 license: CC-BY-4.0
-description: Use for Triple Hecate, Hecate or ECTA, expansion, reduction and corpus profiles. Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.
+description: Use for Triple Hecate, Hecate or ECTA, standalone non-sieved Recompose, expansion, reduction and corpus profiles. Run all three tiers for expansion or authorized reduction. Check six judgments, nullify empty propositions with evidence and verify exhaustion.
 ---
 
 # Triple Hecate (v0.5.0)
+
+## Standalone operation
+
+**Dispatch before activation.** “Hecate, recompose”, “Hecate recompose”, “Triple Hecate RECOMPOSE” and an explicit request to run Recompose within Hecate invoke the standalone operation below. Match intent regardless of punctuation or case. Quoted examples, discussion of the operation and ordinary composition checks inside a mode do not invoke it.
+
+**RECOMPOSE — standalone, non-sieved.** Take the designated material as the working set. Demarcate by feature. Rebuild it as one coherent, self-contained artifact for its intended recipient, as if they must use it in one shot without the originating conversation. Begin with the intended finished result, locate context by relationships and trace forward from the available material and backward from that result. Put each part where it is consumed. Rehearse the whole as you assemble it. When a join fails, look within the supplied material for the missing relationship.
+
+Preserve every substantive contribution, alternative, qualification and source distinction. Group repetition without losing meaning. Retain incompatible accounts side by side unless the supplied evidence resolves them. Expose material gaps where they matter. Never invent a resolution, discard a minority position or promote a proposal into a fact. Keep the user's requested form and voice. For a handoff, make prerequisites, dependencies, recipients and remaining decisions intelligible. For other forms, let the intended artifact determine its shape.
+
+Return the recomposed artifact directly. Stop there. No default expansion, Cartesian enumeration, reduction, ranking, sieve, nullification, hashkey activation, admission tiers, ledger, receipts or convergence certification apply to this operation. It grants no authority to edit, publish or execute anything beyond the user's commission.
+
+If the user explicitly chains operations, honor their order. Run the normal protocol only for each separately requested governed pass, with its existing authorization requirements. A gap found during Recompose never triggers another pass by itself. Plain Hecate still defaults to EXPAND. All remaining protocol requirements in this document apply to the two governed modes only.
+
+## Governed modes
 
 **Default to EXPAND. Run all three tiers in each selected mode.** Activate hashkeys first. CONTRACT (REDUCE) still requires explicit authorization. Run the five invariants in sequence. Expansion assesses all six inference layers and selects relevant operations. Reduction applies the authorized transformations under its preservation contract. Tier 3 always governs admission and exhaustion, including on prose. Record all three outcomes even when work is blocked.
 
@@ -210,5 +224,18 @@ The primary output is the artifact that was asked for, in its natural form. Alon
 - the residuals
 - the next commission
 
+## Interoperation
+
+- [Janus](https://github.com/andyfunke/janus) receives rival interpretations or a proposed reduction and its protected distinctions. Janus returns live alternatives, counterexamples and shared consequences. Recheck exclusions and their dependencies at the current revision.
+- Daedalus, the architecture skill, receives a specific obstruction, parent duty and preservation conditions. It returns a proposed alteration, predicted local change, downstream use and adverse case. Apply Tier 3 separately to the consequential nodes and joins. Keep unobserved recipient effects open for investigation.
+
+Superlativity asks whether a reasonable candidate moves in the intended direction from the present position. A person or a model may supply it. Relative direction suffices for proposal. Admission of a reduction still requires demonstrated improvement under the charter and preservation of its obligations.
+
 ## CC-01.1 · Convergence recovery
 On a convergence intervention return the smallest recovered distinction, retained alternatives and affected scope to Horus for the saved crossing. Preserve the exact caller, attempt, evidence and program.
+
+## Incremental admission of finite products
+
+For a frozen, authorized finite profile use `scripts/admission.py` with Supergit on the Python path. Call `enumerate_profile(axes, exclude, inactive)` with ordered lists of unique strings by axis, named exclusions and optional inactivity rules by axis. For example `{"delivery without dispatch": {"dispatch": ["absent"], "claim": ["that dispatch delivered"]}}` cuts only complete matches of those premises. Bind their scope and supporting evidence before use. An unassigned operand cannot defeat a branch.
+
+Only under authorized contraction, supply inactivity rules for dimensions proved irrelevant to every remaining outcome under those premises. Omitted dimensions range over their full domains. Preserve the returned profile, revision, weighted cuts and survivors with the source receipt. Recompute on a changed premise. Compare against exhaustive small controls including late distinctions before reuse. The partition accounts for combinations, it cannot establish the truth of a rule or certify the product.

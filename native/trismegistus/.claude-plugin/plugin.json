@@ -1,11 +1,11 @@
 {
   "name": "trismegistus",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Generate tests from intended behavior first. Lower toward working software, return counterexamples to faulty premises and recheck affected consumers.",
   "author": {
     "name": "andyfunke"
   },
-  "repository": "https://github.com/andyfunke/trismegistus",
+  "repository": "https://github.com/andyfunke/megistus",
   "dependencies": [
     {
       "name": "supergit",

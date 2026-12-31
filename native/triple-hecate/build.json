@@ -1,14 +1,14 @@
 {
-  "version": "0.5.5",
+  "version": "0.5.6",
   "sources": {
     "consumer": "https://github.com/andyfunke/triple-hecate",
     "version": "0.5.0",
-    "tree": "05a61f109ebf66a829accb3e45ca0ea7bef94bc3",
+    "tree": "2cb2fdebbfab2e26d8c40066ea490cb4a0c2ca84",
     "supergit": {
       "commit": "5dface28386c550c3021d66f35be4057deb986bd",
       "ref": "supergit--v1.3.0",
       "version": "1.3.0"
     },
-    "digest": "28120d07fa218a943d18e5565cc8e6f45f71fbcee8b730268cbe2b2739ddd0c2"
+    "digest": "475f99de87e216eb4f7d204272646e3a945c415dc6c6000d67c94736c9872cc7"
   }
 }

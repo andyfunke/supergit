@@ -25,7 +25,7 @@ Both workers can fulfill their assignments while the program violates its promis
 
 ## 1. Start from a software obligation
 
-Version 0.7.0 · Test-first bidirectional recursion
+Version 0.7.1 · Test-first bidirectional recursion
 
 Activate §2 before interpreting the input. Name the root promise, target language or repository, requested endpoint, allowed effects, acceptance examples, adverse cases, change authority and finite budget. Follow the user's requested endpoint. For implementation work, produce code and tests. Stop at interfaces, test design or pseudocode if requested. Existing code is a starting revision.
 
