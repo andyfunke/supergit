@@ -60,7 +60,10 @@ function build(sources, out, tags) {
     write(start, text.replace(invocation,
       'Before each pass, read [Supergit ' + release.version + '](SUPERGIT.md) and use its bundled doctrine and scripts relative to this directory.'))
     const notice = name === 'triple-hecate' ? 'LICENSE' : 'NOTICE.md'
-    write(join(dir, notice), git(repo, 'show', commit + ':' + notice).toString().trimEnd() + '\n')
+    // Only ship notices present in the selected upstream revision.
+    if (git(repo, 'ls-tree', '--name-only', commit, '--', notice).length) {
+      write(join(dir, notice), git(repo, 'show', commit + ':' + notice).toString().trimEnd() + '\n')
+    }
     const metadata = {
       consumer: manifest.repository, version: manifest.version,
       tree: git(repo, 'rev-parse', commit + ':skills/' + name).toString().trim(),
